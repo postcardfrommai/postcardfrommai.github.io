@@ -600,8 +600,8 @@ function aboutPage() {
   + band('b-peri', `<div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Pull up a chair.</h2><div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div>${dd(s[2])}<div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div></a>`).join('')}</div>`);
 }
 
-/* ---------- envelope opening (preview: add ?envelope to a post link) ---------- */
-const envOn = () => { try { if (/[?&]envelope\b/.test(location.search)) sessionStorage.setItem('pfm-env', '1'); return sessionStorage.getItem('pfm-env') === '1'; } catch (err) { return /[?&]envelope\b/.test(location.search); } };
+/* ---------- envelope opening on every post (add ?noenvelope to a link to skip it) ---------- */
+const envOn = () => !/[?&]noenvelope\b/.test(location.search);
 const envCard = e => {
   if (e.type === 'photo') return `<div class="polaroid"><div class="pic">${pic(e.photo, e.caption || e.title || 'Photo')}</div><div class="hand">${esc(e.caption)}</div></div>`;
   return card(e, 0).replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>').replace(/ href="[^"]*"/, '');
