@@ -120,7 +120,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     for f in (ROOT / "site").iterdir():  # the page(s), favicon, share image
-        if f.is_file() and f.suffix in (".html", ".svg", ".png", ".ico", ".webmanifest") and not f.name.endswith(".svg.html"):
+        if f.is_file() and f.suffix in (".html", ".svg", ".png", ".ico", ".webmanifest", ".js") and not f.name.endswith(".svg.html"):
             shutil.copy(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("")
 

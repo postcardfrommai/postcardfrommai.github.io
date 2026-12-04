@@ -261,6 +261,7 @@ img{filter:brightness(.94)}
 .scene{opacity:.92}
 }
 </style>
+<script src="/envelope.js" defer></script>
 <!-- View counts (GoatCounter): privacy-friendly, no cookies, no personal data -->
 <script>window.goatcounter = {no_onload: true};</script>
 <script data-goatcounter="https://postcardfrommai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -599,19 +600,39 @@ function aboutPage() {
   + band('b-peri', `<div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Pull up a chair.</h2><div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div>${dd(s[2])}<div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div></a>`).join('')}</div>`);
 }
 
+/* ---------- envelope opening (preview: add ?envelope to a post link) ---------- */
+const envOn = () => { try { if (/[?&]envelope\b/.test(location.search)) sessionStorage.setItem('pfm-env', '1'); return sessionStorage.getItem('pfm-env') === '1'; } catch (err) { return /[?&]envelope\b/.test(location.search); } };
+const envCard = e => {
+  if (e.type === 'photo') return `<div class="polaroid"><div class="pic">${pic(e.photo, e.caption || e.title || 'Photo')}</div><div class="hand">${esc(e.caption)}</div></div>`;
+  return card(e, 0).replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>').replace(/ href="[^"]*"/, '');
+};
+window.PFM_ENVCARD = envCard;
+let envShown = '';
+function maybeEnvelope(e) {
+  if (!e || envShown === e.id || !envOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  envShown = e.id;
+  let internal = false; try { internal = sessionStorage.getItem('pfm-env-int') === '1'; sessionStorage.removeItem('pfm-env-int'); } catch (err) {}
+  const go = () => window.PFM_ENVELOPE && window.PFM_ENVELOPE.open(e, envCard(e), {auto: internal});
+  if (window.PFM_ENVELOPE) go(); else window.addEventListener('load', go, {once: true});
+}
+document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="/p/"]'); if (a) { try { sessionStorage.setItem('pfm-env-int', '1'); } catch (err) {} } }, true);
+
 /* ---------- routing ---------- */
 const navKey = {book: 'books', coffee: 'coffee', watched: 'watched', music: 'music', photo: 'photos'};
+let envEntry = null;
 function route() {
+  envEntry = null;
   const h = location.hash.slice(1) || (window.__ENTRY__ ? 'e-' + window.__ENTRY__ : '');
   let html, active = '';
   if (h.startsWith('e-')) {
     const e = all.find(x => x.id === h.slice(2));
-    if (e) { active = navKey[e.type]; html = ({book: bookPage, coffee: coffeePage, watched: watchedPage, music: musicPage, photo: photoPage}[e.type] || home)(e); }
+    if (e) { active = navKey[e.type]; html = ({book: bookPage, coffee: coffeePage, watched: watchedPage, music: musicPage, photo: photoPage}[e.type] || home)(e); envEntry = e; }
   } else if (['books', 'coffee', 'watched', 'music'].includes(h)) { active = h; html = section(h); }
   else if (h === 'photos') { active = h; html = photos(); }
   else if (h === 'about') { active = h; html = aboutPage(); }
   view.innerHTML = html || home();
   setupGallery();
+  if (envEntry) maybeEnvelope(envEntry);
   if (h === 'latest') document.getElementById('latest')?.scrollIntoView();
   document.querySelectorAll('nav.menu a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + active));
 }
