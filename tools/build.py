@@ -23,9 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 FONT = ROOT / "tools" / "LiberationSerif-Italic.ttf"
 MARK = "© Postcard from Mai"
-MAX_SIDE = 1600
+MAX_SIDE = 2400
 SITE = "https://postcardfrommai.github.io"
-VARIANTS = (480, 960)  # smaller copies for phones, named <name>-480.jpg and <name>-960.jpg
+VARIANTS = (480, 960)  # smaller copies, named <name>-480.jpg and <name>-960.jpg (960 = ~1440px wide, see VARIANT_PX)
+VARIANT_PX = {480: 720, 960: 1440}  # the file names stay the same; the copies are now sharper
+Q = {"quality": 88, "optimize": True, "progressive": True}
 DIMS = {}  # public photo path -> (width, height)
 
 TYPES = {"books": "book", "coffee": "coffee", "watched": "watched", "music": "music", "photos": "photo"}
@@ -83,21 +85,25 @@ def save_variants(dst):
     DIMS[str(dst.relative_to(OUT))] = img.size
     for w in VARIANTS:
         v = img.copy()
-        if v.width > w:
-            v.thumbnail((w, w * 10), Image.LANCZOS)
+        px = VARIANT_PX.get(w, w)
+        if v.width > px:
+            v.thumbnail((px, px * 10), Image.LANCZOS)
+            v = v.filter(ImageFilter.UnsharpMask(radius=0.8, percent=45, threshold=2))
         out = dst.with_name(f"{dst.stem}-{w}{dst.suffix}")
         fmt = "PNG" if dst.suffix.lower() == ".png" else "WEBP" if dst.suffix.lower() == ".webp" else "JPEG"
-        v.convert("RGB" if fmt == "JPEG" else v.mode).save(out, fmt, **({"quality": 80, "optimize": True, "progressive": True} if fmt == "JPEG" else {}))
+        v.convert("RGB" if fmt == "JPEG" else v.mode).save(out, fmt, **(Q if fmt == "JPEG" else {}))
         DIMS[str(out.relative_to(OUT))] = v.size
 
 
 def watermark(src, dst, mark=True):
     img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")  # upright, metadata dropped
-    img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+    if max(img.size) > MAX_SIDE:
+        img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+        img = img.filter(ImageFilter.UnsharpMask(radius=0.8, percent=35, threshold=2))
     w, h = img.size
     if not mark:  # still upright, resized and stripped of hidden data, just no watermark
         dst.parent.mkdir(parents=True, exist_ok=True)
-        img.save(dst, "JPEG" if dst.suffix.lower() in (".jpg", ".jpeg") else dst.suffix.lstrip(".").upper().replace("JPG", "JPEG"), **({"quality": 82, "optimize": True, "progressive": True} if dst.suffix.lower() in (".jpg", ".jpeg") else {}))
+        img.save(dst, "JPEG" if dst.suffix.lower() in (".jpg", ".jpeg") else dst.suffix.lstrip(".").upper().replace("JPG", "JPEG"), **(Q if dst.suffix.lower() in (".jpg", ".jpeg") else {}))
         return
     size = max(16, int(min(w, h) * 0.035))
     font = ImageFont.truetype(str(FONT), size)
@@ -112,7 +118,7 @@ def watermark(src, dst, mark=True):
     out = Image.alpha_composite(Image.alpha_composite(img.convert("RGBA"), shadow), layer).convert("RGB")
     dst.parent.mkdir(parents=True, exist_ok=True)
     fmt = "PNG" if dst.suffix.lower() == ".png" else "WEBP" if dst.suffix.lower() == ".webp" else "JPEG"
-    out.save(dst, fmt, **({"quality": 82, "optimize": True, "progressive": True} if fmt == "JPEG" else {}))
+    out.save(dst, fmt, **(Q if fmt == "JPEG" else {}))
 
 
 def main():
@@ -190,7 +196,11 @@ def main():
         else:
             print(f"Missing photo {p}", file=sys.stderr)
 
-    (OUT / "entries.json").write_text(json.dumps({"entries": entries, "about": about}, ensure_ascii=False, default=str), encoding="utf-8")
+    widths = {}
+    for k, (w, h) in DIMS.items():
+        base = re.sub(r"-(480|960)(\.[a-z]+)$", r"\2", k)
+        widths.setdefault(base, {})[k] = w
+    (OUT / "entries.json").write_text(json.dumps({"entries": entries, "about": about, "widths": widths}, ensure_ascii=False, default=str), encoding="utf-8")
     pages = build_post_pages(entries)
     print(f"Built {len(entries)} entries, {len(used)} photos and {pages} post pages.")
 

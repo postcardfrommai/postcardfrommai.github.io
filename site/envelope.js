@@ -62,7 +62,7 @@ const stamp = (type, value) => { const a = ART[type] || ART.coffee; return stamp
 const seal = `<svg viewBox="0 0 100 100" class="env-seal-svg" aria-hidden="true"><defs>
 <radialGradient id="wx" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#B23A35"/><stop offset=".6" stop-color="#8C2222"/><stop offset="1" stop-color="#5E1212"/></radialGradient>
 <radialGradient id="wx2" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#9A2A28"/><stop offset="1" stop-color="#6E1717"/></radialGradient></defs>
-<path d="M50 4c9 1 13 5 20 5 8 1 13 7 16 14 3 6 9 10 9 19 0 8-3 11-3 18 1 9-5 15-11 20-6 5-11 10-20 11-8 1-12-3-19-3-9 0-15-4-20-10-5-7-10-11-11-20-1-8 3-12 3-19 0-9 3-15 9-20 6-5 10-11 18-13 4-1 6-2 9-2z" fill="url(#wx)"/>
+<ellipse cx="53" cy="56" rx="44" ry="42" fill="#2A0808" opacity=".28"/><path d="M50 4c9 1 13 5 20 5 8 1 13 7 16 14 3 6 9 10 9 19 0 8-3 11-3 18 1 9-5 15-11 20-6 5-11 10-20 11-8 1-12-3-19-3-9 0-15-4-20-10-5-7-10-11-11-20-1-8 3-12 3-19 0-9 3-15 9-20 6-5 10-11 18-13 4-1 6-2 9-2z" fill="url(#wx)"/>
 <circle cx="50" cy="50" r="31" fill="url(#wx2)"/>
 <circle cx="50" cy="50" r="31" fill="none" stroke="#4E0E0E" stroke-width="2.2"/><circle cx="49.3" cy="49.3" r="31" fill="none" stroke="#C4544D" stroke-width="1" opacity=".7"/>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -79,7 +79,7 @@ const starPath = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++) { const
 const POCKET_STARS = [[40, 300], [92, 352], [150, 384], [520, 120], [560, 200], [40, 200], [70, 120], [210, 330], [585, 380], [470, 70], [130, 70]];
 const FLAP_STARS = [[120, 40], [200, 90], [300, 60], [400, 100], [480, 40], [250, 160], [350, 170], [60, 18], [540, 16]];
 const stars = (list) => `<g class="env-stars">${list.map(([x, y], i) => `<path d="${starPath(x, y, 5 + (i % 3))}"/>`).join('')}</g>`;
-const paper = (id) => `<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .06 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>`;
+const paper = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>`;
 
 /* ---------- styles ---------- */
 const css = `
@@ -87,22 +87,23 @@ const css = `
  background-color:var(--butter,#FFFAE8);background-image:radial-gradient(ellipse at 50% 70%,transparent 40%,rgba(75,42,30,.08)),linear-gradient(var(--grid,#DDE2F6) 1px,transparent 1px),linear-gradient(90deg,var(--grid,#DDE2F6) 1px,transparent 1px);background-size:auto,30px 30px,30px 30px}
 @media (prefers-color-scheme: dark){.env-overlay{--env:#4A2E22;--env2:#3A2219;--env-in:#C9A56A;--env-in2:#A7844E;--star:#D8B062;--spark:#E2BE6E;background-image:radial-gradient(ellipse at 50% 70%,transparent 40%,rgba(0,0,0,.35)),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}}
 .env-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6vh}
-.env{position:relative;width:min(86vw,540px);aspect-ratio:3/2;filter:drop-shadow(0 18px 22px rgba(40,20,10,.22))}
+.env{position:relative;width:min(86vw,540px);aspect-ratio:3/2;will-change:transform}
+.env-shadow{position:absolute;left:5%;right:5%;top:12%;bottom:-6%;border-radius:20px;background:rgba(40,20,10,.22);filter:blur(18px);z-index:-1}
 .env>*{position:absolute}
 .env svg{display:block;width:100%;height:100%}
 .env-back{inset:0;z-index:0}
 .env-cardclip{left:0;right:0;bottom:0;height:400%;overflow:hidden;z-index:2;pointer-events:none}
-.env-card{position:absolute;left:11%;width:78%;top:76.5%}
+.env-card{position:absolute;left:11%;width:78%;top:76.5%;will-change:transform}
 .env-card>*{transform:none!important;box-shadow:3px 3px 0 rgba(75,42,30,.35)!important}
 .env-pocket{inset:0;z-index:3}
-.env-stamp{z-index:4;left:71%;top:47%;width:23%;transform:rotate(4deg);filter:drop-shadow(1px 2px 1px rgba(40,20,10,.25))}
+.env-stamp{z-index:4;left:71%;top:47%;width:23%;transform:rotate(4deg)}
 .env-stamp svg{width:100%;height:auto}
-.env-flap{left:0;top:0;width:100%;height:60%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d}
+.env-flap{left:0;top:0;width:100%;height:60%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
 .env-flap>svg{position:absolute;inset:0;backface-visibility:hidden}
 .env-flap>.in{transform:rotateX(180deg)}
-.env-twine{inset:0;z-index:6;overflow:visible;pointer-events:none}
-.env-bow{z-index:7;left:25%;top:72%;width:30%;transform:translate(-50%,-46%);pointer-events:none}
-.env-seal{z-index:8;left:50%;top:60%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(1px 3px 2px rgba(40,10,10,.35))}
+.env-twine{inset:0;z-index:6;overflow:visible;pointer-events:none;will-change:transform,opacity}
+.env-bow{will-change:transform,opacity;z-index:7;left:25%;top:72%;width:30%;transform:translate(-50%,-46%);pointer-events:none}
+.env-seal{z-index:8;left:50%;top:60%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;will-change:transform,opacity}
 .env-seal:focus-visible{outline:3px solid var(--spark);outline-offset:4px;border-radius:50%}
 .env-stars path{fill:var(--star)}
 .env-hint{margin-top:22px;font:600 24px Caveat,cursive;color:var(--choc,#4B2A1E);text-align:center}
@@ -119,7 +120,7 @@ const STAMP_TYPE = {coffee: 'coffee', book: 'book', watched: 'watched', music: '
 
 function markup(e, cardHTML) {
   const pocket = `<svg class="env-pocket" viewBox="0 0 600 400"><defs>${paper('pp')}</defs>
-   <path d="M0 0L300 236 600 0V400H0Z" fill="var(--env)" filter="url(#pp)"/>
+   <path d="M0 0L300 236 600 0V400H0Z" fill="var(--env)"/><path d="M0 0L300 236 600 0V400H0Z" fill="url(#pp)"/>
    <path d="M0 400L262 214M600 400L338 214" stroke="var(--env2)" stroke-width="3" fill="none"/>
    <path d="M0 0L300 236 600 0" stroke="var(--env2)" stroke-width="2" fill="none"/>
    ${stars(POCKET_STARS)}
@@ -130,11 +131,11 @@ function markup(e, cardHTML) {
     <text text-anchor="middle" y="19" font-family="Fraunces, serif" font-weight="700" font-size="7.5" letter-spacing="1.2" fill="var(--star)" stroke="none">FROM MAI</text></g></svg>`;
   const back = `<svg class="env-back" viewBox="0 0 600 400"><rect width="600" height="400" rx="6" fill="var(--env2)"/><path d="M14 8H586L300 226Z" fill="var(--env-in)"/><path d="M14 8H586L300 226Z" fill="none" stroke="var(--env-in2)" stroke-width="10" opacity=".5"/></svg>`;
   const flapPath = 'M0 0H600L312 232Q300 242 288 232Z';
-  const flap = `<div class="env-flap"><svg class="out" viewBox="0 0 600 240" preserveAspectRatio="none"><defs>${paper('fp')}</defs><path d="${flapPath}" fill="var(--env)" filter="url(#fp)"/><path d="${flapPath}" fill="none" stroke="var(--env2)" stroke-width="2.5"/>${stars(FLAP_STARS)}</svg><svg class="in" viewBox="0 0 600 240" preserveAspectRatio="none"><path d="${flapPath}" fill="var(--env-in)"/><path d="${flapPath}" fill="none" stroke="var(--env-in2)" stroke-width="8" opacity=".6"/></svg></div>`;
-  const twine = `<svg class="env-twine" viewBox="0 0 600 400"><g class="tw-hl">${twineStroke('M-14 290H150')}</g><g class="tw-hr">${twineStroke('M150 290H614')}</g><g class="tw-vt">${twineStroke('M150 -14V290')}</g><g class="tw-vb">${twineStroke('M150 290V414')}</g></svg>`;
+  const flap = `<div class="env-flap"><svg class="out" viewBox="0 0 600 240" preserveAspectRatio="none"><defs>${paper('fp')}</defs><path d="${flapPath}" fill="var(--env)"/><path d="${flapPath}" fill="url(#fp)"/><path d="${flapPath}" fill="none" stroke="var(--env2)" stroke-width="2.5"/>${stars(FLAP_STARS)}</svg><svg class="in" viewBox="0 0 600 240" preserveAspectRatio="none"><path d="${flapPath}" fill="var(--env-in)"/><path d="${flapPath}" fill="none" stroke="var(--env-in2)" stroke-width="8" opacity=".6"/></svg></div>`;
+  const twine = [['tw-hl', 'M-14 290H150'], ['tw-hr', 'M150 290H614'], ['tw-vt', 'M150 -14V290'], ['tw-vb', 'M150 290V414']].map(([c, d]) => `<svg class="env-twine ${c}" viewBox="0 0 600 400">${twineStroke(d)}</svg>`).join('');
   const sparks = [[8, 18, 0], [84, 12, .6], [90, 58, 1.2], [4, 66, 1.8]].map(([x, y, d]) => `<div class="env-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s">${sparkle}</div>`).join('');
   return `<button class="env-skip" type="button">skip</button><div class="env-stage">${sparks}
-   <div class="env">${back}<div class="env-cardclip"><div class="env-card">${cardHTML}</div></div>${pocket}<div class="env-stamp">${stamp(STAMP_TYPE[e.type] || 'coffee', VALUE(e))}</div>${flap}${twine}<div class="env-bow">${bow}</div>
+   <div class="env"><div class="env-shadow"></div>${back}<div class="env-cardclip"><div class="env-card">${cardHTML}</div></div>${pocket}<div class="env-stamp">${stamp(STAMP_TYPE[e.type] || 'coffee', VALUE(e))}</div>${flap}${twine}<div class="env-bow">${bow}</div>
     <button class="env-seal" type="button" aria-label="Open the envelope">${seal}</button></div>
    <div class="env-hint" aria-hidden="true">tap the seal to open ✉</div></div>`;
 }
@@ -145,27 +146,34 @@ const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 const out = x => 1 - Math.pow(1 - x, 3);
 const END = 3.0;
 
+function parts(ov) {
+  if (ov._p) return ov._p;
+  const q = sel => ov.querySelector(sel);
+  const p = {hl: q('.tw-hl'), hr: q('.tw-hr'), vt: q('.tw-vt'), vb: q('.tw-vb'), bow: q('.env-bow'), seal: q('.env-seal'), flap: q('.env-flap'), card: q('.env-card'), env: q('.env'), stage: q('.env-stage'), hint: q('.env-hint'), z: 5};
+  p.rise = p.card.offsetHeight * .96 + p.env.offsetHeight * .1;
+  return (ov._p = p);
+}
 function seekOn(ov, t) {
-  const q = s => ov.querySelector(s);
-  const u = out(seg(t, 0, .5));
-  q('.tw-hl').style.cssText = `transform:translateX(${-90 * u}px);opacity:${1 - u}`;
-  q('.tw-hr').style.cssText = `transform:translateX(${90 * u}px);opacity:${1 - u}`;
-  q('.tw-vt').style.cssText = `transform:translateY(${-70 * u}px);opacity:${1 - u}`;
-  q('.tw-vb').style.cssText = `transform:translateY(${70 * u}px);opacity:${1 - u}`;
+  const p = parts(ov);
+  const u = out(seg(t, 0, .5)), o = 1 - u;
+  p.hl.style.transform = `translate3d(${-90 * u}px,0,0)`; p.hl.style.opacity = o;
+  p.hr.style.transform = `translate3d(${90 * u}px,0,0)`; p.hr.style.opacity = o;
+  p.vt.style.transform = `translate3d(0,${-70 * u}px,0)`; p.vt.style.opacity = o;
+  p.vb.style.transform = `translate3d(0,${70 * u}px,0)`; p.vb.style.opacity = o;
   const b = seg(t, 0, .42);
-  q('.env-bow').style.transform = `translate(-50%,-46%) scale(${1 - .55 * b}) rotate(${-40 * b}deg)`; q('.env-bow').style.opacity = 1 - b;
+  p.bow.style.transform = `translate(-50%,-46%) scale(${1 - .55 * b}) rotate(${-40 * b}deg)`; p.bow.style.opacity = 1 - b;
   const s = seg(t, .4, .78);
-  q('.env-seal').style.transform = `translate(-50%,-50%) translateY(${-46 * out(s)}px) rotate(${30 * s}deg) scale(${1 + .18 * Math.sin(Math.PI * Math.min(1, s * 1.4))})`; q('.env-seal').style.opacity = 1 - Math.pow(s, 1.6);
+  p.seal.style.transform = `translate(-50%,-50%) translateY(${-46 * out(s)}px) rotate(${30 * s}deg) scale(${1 + .18 * Math.sin(Math.PI * Math.min(1, s * 1.4))})`; p.seal.style.opacity = 1 - Math.pow(s, 1.6);
   const f = ease(seg(t, .72, 1.2));
-  const flap = q('.env-flap'); flap.style.transform = `perspective(1500px) rotateX(${180 * f}deg)`; flap.style.zIndex = f > .5 ? 1 : 5;
-  const c = ease(seg(t, 1.12, 1.9)), card = q('.env-card');
-  const rise = card.offsetHeight * .96 + q('.env').offsetHeight * .1;
-  card.style.transform = `translateY(${-rise * c}px) rotate(${-2 * c}deg)`;
+  p.flap.style.transform = `perspective(1500px) rotateX(${180 * f}deg)`;
+  const z = f > .5 ? 1 : 5; if (z !== p.z) { p.flap.style.zIndex = z; p.z = z; }
+  const c = ease(seg(t, 1.12, 1.9));
+  p.card.style.transform = `translate3d(0,${-p.rise * c}px,0) rotate(${-2 * c}deg)`;
+  p.env.style.transform = `translate3d(0,${p.rise * .5 * c}px,0)`;
   const e2 = seg(t, 2.45, END);
-  q('.env').style.transform = `translateY(${rise * .5 * c}px)`;
-  q('.env-stage').style.transform = `translateY(${30 * ease(e2)}px)`;
+  p.stage.style.transform = e2 ? `translate3d(0,${30 * ease(e2)}px,0)` : '';
   ov.style.opacity = 1 - ease(e2);
-  q('.env-hint').style.opacity = 1 - seg(t, 0, .25);
+  p.hint.style.opacity = 1 - seg(t, 0, .25);
 }
 
 let active = null;
@@ -175,6 +183,7 @@ function open(e, cardHTML, opts = {}) {
   const ov = document.createElement('div');
   ov.className = 'env-overlay idle'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'A postcard from Mai, sealed in an envelope');
   ov.innerHTML = markup(e, cardHTML);
+  ov.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
   document.body.appendChild(ov); active = ov;
   document.documentElement.style.overflow = 'hidden';
   seekOn(ov, 0);
@@ -182,8 +191,9 @@ function open(e, cardHTML, opts = {}) {
   const finish = () => { cancelAnimationFrame(raf); clearTimeout(timer); ov.remove(); if (active === ov) active = null; document.documentElement.style.overflow = ''; document.removeEventListener('keydown', onKey); };
   const run = () => {
     if (started) return; started = true; ov.classList.remove('idle'); clearTimeout(timer);
+    const imgs = [...ov.querySelectorAll('.env-card img')];
+    Promise.race([Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 400))]).then(() => { ov._p = null; parts(ov); raf = requestAnimationFrame(step); });
     const step = now => { if (!t0) t0 = now; const t = (now - t0) / 1000; seekOn(ov, t); if (t < END) raf = requestAnimationFrame(step); else finish(); };
-    raf = requestAnimationFrame(step);
   };
   const onKey = ev => { if (ev.key === 'Escape') finish(); else if ((ev.key === 'Enter' || ev.key === ' ') && !started) { ev.preventDefault(); run(); } };
   ov.querySelector('.env-seal').addEventListener('click', run);
