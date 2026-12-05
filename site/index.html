@@ -18,6 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://gc.zgo.at">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Caveat:wght@500;600&display=swap">
 <style>
 /* VOICE: cozy, playful, a little handwritten: a sketchbook journal, never a corporate blog
@@ -32,6 +34,7 @@ body{margin:0;background:var(--butter);color:var(--choc);font:17px/1.6 Fraunces,
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2.5px solid var(--choc);outline-offset:3px;border-radius:6px}
 img{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:contents}
 .band{padding:clamp(40px,6vw,84px) max(5vw,18px);position:relative}
 .in{max-width:1120px;margin:0 auto;position:relative}
 .paper{background-color:var(--butter);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px;background-position:-1px -1px}
@@ -469,9 +472,12 @@ img{filter:brightness(.94)}
 const view = document.getElementById('view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = p => (typeof p === 'string' && /^(media|photos)\/[A-Za-z0-9._-]+$/.test(p)) ? p : '';
-let WIDTHS = {};
-const sizesOf = p => { const w = WIDTHS[p] || {}, v = n => p.replace(/(\.[a-z]+)$/i, '-' + n + '$1'); return [[v(480), w[v(480)] || 720], [v(960), w[v(960)] || 1440], [p, w[p] || 2400]].filter((x, i, a) => i === 0 || x[1] > a[i - 1][1]).map(x => `${x[0]} ${x[1]}w`).join(', '); };
-const pic = (p, alt, sizes = '(max-width: 600px) 94vw, 640px') => src(p) ? `<img src="${src(p).replace(/(\.[a-z]+)$/i, '-960$1')}" srcset="${sizesOf(src(p))}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">` : '';
+let WIDTHS = {}, THUMBS = {};
+const vfile = (p, n, ext) => p.replace(/\.[a-z]+$/i, '-' + n + '.' + ext);
+const setOf = (p, webp) => { const w = WIDTHS[p] || {}, ext = p.split('.').pop(); let last = 0; return (webp ? [[720, 720], [1080, 1080], [1440, 1440], [2400, 2400]] : [[480, 720], [960, 1440], [0, 2400]]).map(([n, d]) => { const f = webp ? vfile(p, n, 'webp') : (n ? vfile(p, n, ext) : p); return [f, w[f] || d, !webp || f in w]; }).filter(x => x[2] && x[1] > last && (last = x[1])).map(x => `${x[0]} ${x[1]}w`).join(', '); };
+const sizesOf = p => setOf(p, false);
+const thumb = p => { const t = THUMBS[p]; return typeof t === 'string' && /^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(t) ? ` style="background:#E9DCC8 url(${t}) center/cover"` : ''; };
+const pic = (p, alt, sizes = '(max-width: 600px) 94vw, 640px', eager = false) => { const s = src(p); if (!s) return ''; const webp = setOf(s, true); return `<picture>${webp ? `<source type="image/webp" srcset="${webp}" sizes="${sizes}">` : ''}<img src="${vfile(s, 960, s.split('.').pop())}" srcset="${setOf(s, false)}" sizes="${sizes}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${thumb(s)}></picture>`; };
 const dd = (id, cls = '', style = '') => `<svg class="doodle ${cls}" style="${style}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const day = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
 const full = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); };
@@ -643,7 +649,7 @@ function photoPage(e) {
     return band('paper', `${back('photos', 'The camera roll')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:center;padding-top:10px"><div class="polaroid" style="flex:3 1 420px"><div class="pic" style="aspect-ratio:auto">${pic(e.photo, alt)}</div><div class="hand">${esc(e.caption)}</div></div><div style="flex:2 1 260px">${info}</div></div>`);
   }
   return band('paper', `${back('photos', 'The camera roll')}
-  <div class="gallery"><div class="gtrack" tabindex="0" aria-label="Photos, swipe or use the arrow keys">${shots.map((p, i) => `<figure class="slide${i % 2 ? ' r' : ''}"><img src="${src(p).replace(/(\.[a-z]+)$/i, '-960$1')}" srcset="${sizesOf(src(p))}" sizes="(max-width: 600px) 94vw, 900px" alt="${esc(alt)} (${i + 1} of ${shots.length})" loading="${i < 2 ? 'eager' : 'lazy'}">${i === 0 && e.caption ? `<figcaption class="hand">${esc(e.caption)}</figcaption>` : `<figcaption class="hand" aria-hidden="true">&nbsp;</figcaption>`}</figure>`).join('')}</div>
+  <div class="gallery"><div class="gtrack" tabindex="0" aria-label="Photos, swipe or use the arrow keys">${shots.map((p, i) => `<figure class="slide${i % 2 ? ' r' : ''}">${pic(p, `${alt} (${i + 1} of ${shots.length})`, '(max-width: 600px) 94vw, 900px', i < 2)}${i === 0 && e.caption ? `<figcaption class="hand">${esc(e.caption)}</figcaption>` : `<figcaption class="hand" aria-hidden="true">&nbsp;</figcaption>`}</figure>`).join('')}</div>
   <div class="gnav"><button class="gbtn" data-gal="-1" aria-label="Previous photo">←</button><span class="hand gcount" aria-live="polite">1 / ${shots.length}</span><button class="gbtn" data-gal="1" aria-label="Next photo">→</button></div></div>
   <div style="max-width:680px;margin:28px auto 0;text-align:center">${info}</div>`);
 }
@@ -719,6 +725,8 @@ function route() {
   else if (h === 'photos') { active = h; html = photos(); }
   else if (h === 'about') { active = h; html = aboutPage(); }
   view.innerHTML = html || home();
+  let firsts = 0;  // photos on the first screen load straight away and before anything else
+  view.querySelectorAll('img[loading="lazy"]').forEach(i => { if (firsts < 4 && i.getBoundingClientRect().top < innerHeight) { i.loading = 'eager'; i.fetchPriority = 'high'; firsts++; } else i.fetchPriority = 'low'; });
   setupGallery();
   if (envEntry) maybeEnvelope(envEntry);
   if (h === 'latest') document.getElementById('latest')?.scrollIntoView();
@@ -779,9 +787,9 @@ view.addEventListener('click', ev => {
 });
 window.addEventListener('hashchange', () => { rollTag = ''; route(); if (location.hash !== '#latest') window.scrollTo(0, 0); track(); });
 
-fetch('entries.json', {cache: 'no-store'})
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(d => { WIDTHS = (d.widths && typeof d.widths === 'object') ? d.widths : {}; about = (d.about && typeof d.about === 'object') ? d.about : {}; all = (Array.isArray(d.entries) ? d.entries : []).filter(e => e && typeof e === 'object' && /^[a-z0-9-]+$/.test(e.id || '')); route(); track(); })
+const inlineData = (() => { try { const el = document.getElementById('pfm-data'); return el ? JSON.parse(el.textContent) : null; } catch (_) { return null; } })();
+(inlineData ? Promise.resolve(inlineData) : fetch('entries.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)))
+  .then(d => { WIDTHS = (d.widths && typeof d.widths === 'object') ? d.widths : {}; THUMBS = (d.thumbs && typeof d.thumbs === 'object') ? d.thumbs : {}; about = (d.about && typeof d.about === 'object') ? d.about : {}; all = (Array.isArray(d.entries) ? d.entries : []).filter(e => e && typeof e === 'object' && /^[a-z0-9-]+$/.test(e.id || '')); route(); track(); })
   .catch(() => { view.innerHTML = band('paper', empty('d-cup', 'The notebook didn’t open.', 'Please refresh the page in a moment.')); });
 }
 </script>

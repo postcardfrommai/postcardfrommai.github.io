@@ -7,7 +7,9 @@ Runs automatically on GitHub after every post (see .github/workflows/publish.yml
      (GPS location, phone model, time), resizing it for the web,
      and adding the "© Postcard from Mai" watermark.
 """
+import base64
 import datetime as dt
+import io
 import html
 import hashlib
 import json
@@ -28,7 +30,11 @@ SITE = "https://postcardfrommai.github.io"
 VARIANTS = (480, 960)  # smaller copies, named <name>-480.jpg and <name>-960.jpg (960 = ~1440px wide, see VARIANT_PX)
 VARIANT_PX = {480: 720, 960: 1440}  # the file names stay the same; the copies are now sharper
 Q = {"quality": 88, "optimize": True, "progressive": True}
+QV = {"quality": 82, "optimize": True, "progressive": True}  # the JPEG copies are only a fallback now
+WEBP = {"quality": 80, "method": 5}  # what phones and laptops actually load: much lighter than JPEG
+WEBP_PX = (720, 1080, 1440, 2400)  # <name>-720.webp ... <name>-2400.webp, named by width
 DIMS = {}  # public photo path -> (width, height)
+THUMBS = {}  # public photo path -> tiny blurred preview shown while the real photo loads
 
 TYPES = {"books": "book", "coffee": "coffee", "watched": "watched", "music": "music", "photos": "photo"}
 BODY = {"book": "review", "coffee": "note", "watched": "review", "music": "why", "photo": "note"}
@@ -91,8 +97,23 @@ def save_variants(dst):
             v = v.filter(ImageFilter.UnsharpMask(radius=0.8, percent=45, threshold=2))
         out = dst.with_name(f"{dst.stem}-{w}{dst.suffix}")
         fmt = "PNG" if dst.suffix.lower() == ".png" else "WEBP" if dst.suffix.lower() == ".webp" else "JPEG"
-        v.convert("RGB" if fmt == "JPEG" else v.mode).save(out, fmt, **(Q if fmt == "JPEG" else {}))
+        v.convert("RGB" if fmt == "JPEG" else v.mode).save(out, fmt, **(QV if fmt == "JPEG" else {}))
         DIMS[str(out.relative_to(OUT))] = v.size
+    rgb = img.convert("RGB")
+    for px in WEBP_PX:
+        v = rgb.copy()
+        if v.width > px:
+            v.thumbnail((px, px * 10), Image.LANCZOS)
+            v = v.filter(ImageFilter.UnsharpMask(radius=0.8, percent=45, threshold=2))
+        out = dst.with_name(f"{dst.stem}-{px}.webp")
+        v.save(out, "WEBP", **WEBP)
+        DIMS[str(out.relative_to(OUT))] = v.size
+    t = rgb.copy()
+    t.thumbnail((24, 240), Image.LANCZOS)
+    t = t.filter(ImageFilter.GaussianBlur(0.8))
+    buf = io.BytesIO()
+    t.save(buf, "WEBP", quality=45)
+    THUMBS[str(dst.relative_to(OUT))] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def watermark(src, dst, mark=True):
@@ -198,10 +219,19 @@ def main():
 
     widths = {}
     for k, (w, h) in DIMS.items():
-        base = re.sub(r"-(480|960)(\.[a-z]+)$", r"\2", k)
+        base = re.sub(r"-(480|960|720|1080|1440|2400)(\.[a-z]+)$", r"\2", k)
+        if base not in DIMS:  # a .webp copy of a .jpg or .png photo
+            base = next((b for b in DIMS if b.rsplit(".", 1)[0] == base.rsplit(".", 1)[0] and not re.search(r"-(480|960|720|1080|1440|2400)\.[a-z]+$", b)), base)
         widths.setdefault(base, {})[k] = w
-    (OUT / "entries.json").write_text(json.dumps({"entries": entries, "about": about, "widths": widths}, ensure_ascii=False, default=str), encoding="utf-8")
-    pages = build_post_pages(entries)
+    data = {"entries": entries, "about": about, "widths": widths, "thumbs": THUMBS}
+    (OUT / "entries.json").write_text(json.dumps(data, ensure_ascii=False, default=str), encoding="utf-8")
+    # the same data goes inside every page, so a visitor's phone does not wait for a second download
+    inline = '<script id="pfm-data" type="application/json">' + json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c") + "</script>\n"
+    idx = (OUT / "index.html").read_text(encoding="utf-8")
+    assert '<main id="view"' in idx, "main marker not found"
+    idx = idx.replace('<main id="view"', inline + '<main id="view"', 1)
+    (OUT / "index.html").write_text(idx, encoding="utf-8")
+    pages = build_post_pages(entries, widths)
     print(f"Built {len(entries)} entries, {len(used)} photos and {pages} post pages.")
 
 
@@ -232,7 +262,32 @@ def page_title(e):
     return f"{name} · Postcard from Mai"
 
 
-def prerender(e):
+HERO_SIZES = {"book": "(max-width: 600px) 62vw, 260px", "watched": "150px", "music": "(max-width: 600px) 70vw, 340px"}
+
+
+def hero_picture(e, img, widths, alt):
+    """Same picture the page script will show, so the phone starts fetching it straight away and reuses it."""
+    q = lambda v: html.escape(str(v or ""), quote=True)
+    w = widths.get(img, {})
+    stem, ext = img.rsplit(".", 1)
+    shots = [p for p in [e.get("photo")] + list(e.get("photos") or []) if p] if e["type"] == "photo" else []
+    sizes = "(max-width: 600px) 94vw, 900px" if len(shots) > 1 else HERO_SIZES.get(e["type"], "(max-width: 600px) 94vw, 640px")
+    def one(c):
+        out, last = [], 0
+        for f, d in c:
+            px = w.get(f, d)
+            if f in w and px > last:
+                out.append(f"/{f} {px}w")
+                last = px
+        return ", ".join(out)
+    webp = one([(f"{stem}-{px}.webp", px) for px in WEBP_PX])
+    jpg = one([(f"{stem}-480.{ext}", 720), (f"{stem}-960.{ext}", 1440), (img, 2400)])
+    source = f'<source type="image/webp" srcset="{q(webp)}" sizes="{q(sizes)}">' if webp else ""
+    return (f'<picture>{source}<img src="/{q(stem)}-960.{q(ext)}" srcset="{q(jpg)}" sizes="{q(sizes)}" alt="{q(alt)}"'
+            f' fetchpriority="high" decoding="async" style="max-width:100%;height:auto"></picture>')
+
+
+def prerender(e, widths=None):
     """Plain readable version of the post for search engines and slow connections; the page script replaces it."""
     esc = lambda v: html.escape(str(v or ""))
     img = e.get("photo") or e.get("cover") or e.get("poster")
@@ -242,14 +297,14 @@ def prerender(e):
         if e.get(k):
             parts.append(f"<p>{esc(e[k])}</p>")
     if img:
-        parts.append(f'<img src="/{esc(img.rsplit(".", 1)[0])}-960.{esc(img.rsplit(".", 1)[1])}" alt="{esc(e.get("title") or e.get("caption"))}" style="max-width:100%;height:auto">')
+        parts.append(hero_picture(e, img, widths or {}, e.get("title") or e.get("caption") or ""))
     for para in re.split(r"\n\s*\n", str(body or "")):
         if para.strip():
             parts.append(f"<p>{esc(para.strip())}</p>")
     return '<article style="max-width:720px;margin:0 auto;padding:48px 18px">' + "".join(parts) + "</article>"
 
 
-def build_post_pages(entries):
+def build_post_pages(entries, widths=None):
     tpl = (OUT / "index.html").read_text(encoding="utf-8")
     urls = [SITE + "/"]
     for e in entries:
@@ -273,7 +328,7 @@ def build_post_pages(entries):
         head = head.replace("<head>\n", f'<head>\n<base href="/">\n<link rel="canonical" href="{q(url)}">\n', 1)
         head = head.replace("<script>\n{\nconst view", f"<script>window.__ENTRY__ = {json.dumps(e['id'])};</script>\n<script>\n{{\nconst view", 1)
         assert "window.__ENTRY__" in head, "page script marker not found"
-        head = re.sub(r'(<main id="view" aria-live="polite">).*?(</main>)', lambda m: m.group(1) + prerender(e) + m.group(2), head, count=1, flags=re.S)
+        head = re.sub(r'(<main id="view" aria-live="polite">).*?(</main>)', lambda m: m.group(1) + prerender(e, widths) + m.group(2), head, count=1, flags=re.S)
         d = OUT / "p" / e["id"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(head, encoding="utf-8")
