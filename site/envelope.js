@@ -114,7 +114,7 @@ const css = `
 `;
 const sparkle = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1c1.6 11 6 16.4 18 19-12 2.6-16.4 8-18 19-1.6-11-6-16.4-18-19 12-2.6 16.4-8 18-19z" fill="currentColor"/></svg>`;
 const fmt = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}).toUpperCase(); };
-const VALUE = e => e.type === 'music' ? '45' : (e.rating != null && e.rating !== '' ? String(e.rating) : ({coffee: '25', book: '15', watched: '25', photo: '20'}[e.type] || '10'));
+const VALUE = e => e.type === 'book' && e.status === 'reading' && Number(e.pages) ? Math.round(Math.min(100, Number(e.currentPage || 0) / Number(e.pages) * 100)) + '%' : e.type === 'book' && e.status === 'bought' ? 'new' : e.type === 'music' ? '45' : (e.rating != null && e.rating !== '' ? String(e.rating) : ({coffee: '25', book: '15', watched: '25', photo: '20'}[e.type] || '10'));
 const STAMP_TYPE = {coffee: 'coffee', book: 'book', watched: 'watched', music: 'music', photo: 'photo'};
 
 function markup(e, cardHTML) {

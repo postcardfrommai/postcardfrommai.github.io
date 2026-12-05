@@ -103,6 +103,19 @@ nav.menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px
 .cover:has(img){padding:0}
 .cover span{font:600 15px/1.08 Fraunces,serif}
 .bookcard .cover{flex:0 0 96px}
+.pbar{position:relative;height:12px;margin-top:12px;border:1.5px solid var(--choc);border-radius:999px;background:var(--cream);overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-right:1.5px solid var(--choc)}
+.pbar.big{height:20px;margin-top:18px;max-width:460px}
+.pnum{margin-top:6px;font-size:14px;color:var(--soft)}.pnum b{color:var(--choc)}
+.progress-box .pnum{font:600 22px Caveat,cursive;color:var(--choc)}
+.bookcard.reading{position:relative}
+.bookcard.reading::after{content:"";position:absolute;top:-1.5px;right:22px;width:18px;height:40px;background:var(--orange);border:1.5px solid var(--choc);border-top:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.shelf{display:flex;align-items:flex-end;gap:20px;overflow-x:auto;padding:6px 4px 0;scrollbar-width:thin;border-bottom:10px solid var(--choc);box-shadow:0 6px 0 rgba(75,42,30,.25)}
+.spine{flex:0 0 120px;display:flex;flex-direction:column;justify-content:flex-end}
+.spine .cover{box-shadow:4px 4px 0 var(--shadow);transition:transform .2s}
+.spine .cover span{font-size:14px}
+.spine .hand{font-size:18px;line-height:1.1;margin:0 0 8px}
+@media(prefers-reduced-motion:no-preference){.spine:hover .cover{transform:translateY(-6px) rotate(-2deg)}}
 .feature{display:flex;flex-wrap:wrap;gap:36px;align-items:center;padding:clamp(22px,4vw,38px);background:var(--cream);margin-bottom:30px}
 .feature .cover{flex:0 0 180px}.feature .cover span{font-size:24px}
 .feature>div:last-child{flex:1 1 320px}
@@ -427,7 +440,13 @@ const link = e => `/p/${esc(e.id)}/`;
 
 /* ---------- cards ---------- */
 const coverEl = (e, extra = '') => `<div class="cover" style="--tone:${tone(e.title)};${extra}">${src(e.cover) ? pic(e.cover, 'Cover of ' + e.title, '(max-width: 600px) 50vw, 240px') : `<span>${esc(e.title)}</span>`}</div>`;
-const bookCard = e => `<a class="bookcard sticker" href="${link(e)}">${coverEl(e)}<div><div class="label">Book · ${esc(day(e.finished || e.date))}</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div><div style="margin-top:6px">${stars(e.rating)}</div></div></a>`;
+const finishedCard = e => `<a class="bookcard sticker" href="${link(e)}">${coverEl(e)}<div><div class="label">Book · ${esc(day(e.finished || e.date))}</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div><div style="margin-top:6px">${stars(e.rating)}</div></div></a>`;
+const bstatus = e => (e.status === 'reading' || e.status === 'bought') ? e.status : 'finished';
+const progress = e => { const cur = Number(e.currentPage) || 0, tot = Number(e.pages) || 0; return {cur, tot, pct: tot ? Math.max(0, Math.min(100, Math.round(cur / tot * 100))) : 0}; };
+const pbar = (e, big) => { const g = progress(e); return `<div class="pbar${big ? ' big' : ''}" role="img" aria-label="${g.tot ? `${g.pct}% read` : `on page ${g.cur}`}"><i style="width:${g.tot ? g.pct : 8}%"></i></div><div class="pnum">${g.cur ? `page ${g.cur}${g.tot ? ` of ${g.tot}` : ''}` : 'just started'}${g.tot ? ` · <b>${g.pct}%</b>` : ''}</div>`; };
+const readingCard = e => `<a class="bookcard sticker reading" href="${link(e)}">${coverEl(e)}<div style="flex:1;padding-right:30px"><div class="label">Currently reading</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div>${pbar(e)}</div></a>`;
+const boughtCard = e => `<a class="bookcard sticker bought" href="${link(e)}">${coverEl(e)}<div><div class="label">New on the shelf · ${esc(day(e.date))}</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div>${e.review ? `<p class="hand" style="font-size:20px;line-height:1.15;margin:8px 0 0">${esc(short(e.review, 80))}</p>` : ''}</div></a>`;
+const bookCard = e => ({reading: readingCard, bought: boughtCard}[bstatus(e)] || finishedCard)(e);
 const coffeeCard = (e, i = 0) => `<a class="postcard ${i % 2 ? 'tilt-r' : 'tilt-l'}" href="${link(e)}"><div class="front">${pic(e.photo, e.title)}<div class="stamp"><div>${esc(e.rating)}<small>/ 10</small></div></div><div class="greet">Greetings from ${esc(e.title)}</div></div><div style="padding:12px 4px 2px"><div class="label">Coffee · ${esc(day(e.date))}</div><p>${esc(short(e.note, 110))}</p></div></a>`;
 const ticketCard = (e, i = 0) => `<a class="ticket ${i % 2 ? 'tilt-l' : 'tilt-r'}" href="${link(e)}"><div class="main"><div class="label">Admit one · ${esc(e.kind === 'series' ? 'Series' : 'Film')}</div><div class="card-title">${esc(e.title)}</div><div style="font-size:15px">Watched ${esc(day(e.date))}${e.where ? ' · ' + esc(e.where) : ''}</div></div><div class="stub"><div class="score">${clamp(e.rating, 5)}</div><div class="label" style="font-size:10px">/ 5</div></div></a>`;
 const shotsOf = e => [e.photo, ...(Array.isArray(e.photos) ? e.photos : [])].filter(src);
@@ -463,7 +482,7 @@ function home() {
   const latest = all.filter(e => e.type !== 'photo').sort(byDate);
   const potd = of('photo')[0];
   const top = latest[0];
-  const feature = top && top.type === 'book'
+  const feature = top && top.type === 'book' && bstatus(top) === 'finished'
     ? `<a class="feature sticker" href="${link(top)}">${coverEl(top)}<div><div class="label">Book · Finished ${esc(day(top.finished || top.date))}</div><div class="display" style="font-size:clamp(34px,5vw,46px);line-height:1;margin:10px 0 12px">${esc(top.title)}</div><div style="font-size:22px">${stars(top.rating)}</div><p style="margin:14px 0 0">${esc(short(top.review, 220))}</p></div></a>`
     : '';
   const rest = feature ? latest.slice(1, 10) : latest.slice(0, 9);
@@ -485,6 +504,15 @@ function home() {
 }
 
 /* ---------- section pages ---------- */
+function booksPage(list, meta) {
+  const reading = list.filter(e => bstatus(e) === 'reading'), bought = list.filter(e => bstatus(e) === 'bought'), done = list.filter(e => bstatus(e) === 'finished');
+  const sub = [reading.length && `${reading.length} reading`, done.length && `${done.length} finished`, bought.length && `${bought.length} new on the shelf`].filter(Boolean).join(' · ');
+  return pageHead(meta[0], meta[1], meta[2], sub)
+    + (reading.length ? band('', `<div class="head"><div><div class="label">On my nightstand</div><h2 style="margin:8px 0 0">Currently <span class="it">reading</span></h2></div></div><div class="grid">${reading.map(readingCard).join('')}</div>`) : '')
+    + (bought.length ? band('b-lav', `<div class="head"><div><div class="label">Just bought</div><h2 style="margin:8px 0 0">New on <span class="it">the shelf</span></h2></div><p class="muted">Waiting patiently for their turn.</p></div>
+        <div class="shelf">${bought.map(e => `<a class="spine" href="${link(e)}"><div class="hand">${esc(e.title)}</div>${coverEl(e)}</a>`).join('')}</div>`) : '')
+    + band(reading.length || bought.length ? '' : '', done.length ? `<div class="head"><div><div class="label">Finished</div><h2 style="margin:8px 0 0">Read &amp; <span class="it">rated</span></h2></div></div><div class="grid">${done.map(finishedCard).join('')}</div>` : empty('d-books', 'No finished books yet.', 'The first review is coming soon.'));
+}
 function pageHead(icon, eyebrow, title, sub) {
   return band('paper', `<div class="pagehead">${dd(icon)}<div><div class="hand" style="font-size:28px">${eyebrow}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:10px 0 0">${esc(sub)}</p>` : ''}</div></div>`);
 }
@@ -496,6 +524,7 @@ function section(t) {
     music: ['d-vinyl', 'on repeat lately', 'The <span class="it">record shelf</span>', 'music', 'No records yet.', 'Songs and albums I love will show up here.', ['record', 'records']]
   }[t];
   const list = of(meta[3]);
+  if (t === 'books' && list.length) return booksPage(list, meta);
   return pageHead(meta[0], meta[1], meta[2], list.length ? countLine(meta[3], meta[6]) : '')
     + band('', list.length ? `<div class="grid">${list.map(card).join('')}</div>` : empty(meta[0], meta[4], meta[5]));
 }
@@ -517,12 +546,16 @@ function photos() {
 
 /* ---------- entry pages ---------- */
 function bookPage(e) {
-  const facts = [['Genre', e.genre], ['Started', day(e.started)], ['Finished', day(e.finished)], ['Pages', e.pages], ['Read as', e.format]].filter(f => f[1]);
+  const st = bstatus(e);
+  const facts = [['Genre', e.genre], ['Started', day(e.started)], ['Finished', st === 'finished' ? day(e.finished) : ''], ['Bought', st === 'bought' ? day(e.date) : ''], ['Pages', e.pages], ['Read as', e.format]].filter(f => f[1]);
+  const eyebrow = e.tagline || {reading: 'currently reading', bought: 'new on the shelf'}[st] || '';
+  const top = st === 'finished' ? `<div style="font-size:28px;margin-top:12px">${stars(e.rating)}</div>` : st === 'reading' ? `<div class="progress-box">${pbar(e, true)}</div>` : `<div class="tag" style="margin-top:14px;background:var(--orange)">just bought ✦ up next</div>`;
+  const heading = {finished: 'What I thought', reading: 'What I think so far', bought: 'Why I picked it up'}[st];
   return band('paper', `${back('books', 'All books')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:flex-end">${coverEl(e, 'flex:0 0 min(240px,60vw);box-shadow:6px 6px 0 var(--shadow)')}
-    <div style="flex:1 1 380px">${e.tagline ? `<div class="hand" style="font-size:28px">${esc(e.tagline)}</div>` : ''}<h1>${esc(e.title)}</h1><div style="font-size:19px">${esc(e.author)}</div><div style="font-size:28px;margin-top:12px">${stars(e.rating)}</div></div></div>`)
+    <div style="flex:1 1 380px">${eyebrow ? `<div class="hand" style="font-size:28px">${esc(eyebrow)}</div>` : ''}<h1>${esc(e.title)}</h1><div style="font-size:19px">${esc(e.author)}</div>${top}</div></div>`)
   + band('', `${facts.length ? `<div class="strip" style="margin-top:0">${facts.map(f => `<div><small class="label">${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join('')}</div>` : ''}
-    <div class="cols" style="padding-top:12px">${e.summary ? `<div><h2>In short</h2><p class="muted" style="margin:0;line-height:1.7">${esc(e.summary)}</p></div>` : ''}<div class="wide prose"><h2>What I thought</h2>${paras(e.review)}</div></div>
-    ${e.quote ? `<blockquote class="quote" style="margin-top:40px"><div class="label">Favourite line</div><p class="display it" style="margin:14px auto 0;max-width:680px;font-size:clamp(24px,3.4vw,36px);line-height:1.25">“${esc(e.quote)}”</p></blockquote>` : ''}
+    <div class="cols" style="padding-top:12px">${e.summary ? `<div><h2>In short</h2><p class="muted" style="margin:0;line-height:1.7">${esc(e.summary)}</p></div>` : ''}${e.review ? `<div class="wide prose"><h2>${heading}</h2>${paras(e.review)}</div>` : ''}</div>
+    ${e.quote ? `<blockquote class="quote" style="margin-top:40px"><div class="label">${st === 'finished' ? 'Favourite line' : 'A line I loved so far'}</div><p class="display it" style="margin:14px auto 0;max-width:680px;font-size:clamp(24px,3.4vw,36px);line-height:1.25">“${esc(e.quote)}”</p></blockquote>` : ''}
     ${(e.photos || []).length ? `<h2 style="margin-top:48px">The vibe</h2><div class="two">${e.photos.map(p => `<div class="pic">${pic(p, 'Reading ' + e.title)}</div>`).join('')}</div>` : ''}`);
 }
 

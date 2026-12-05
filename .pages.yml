@@ -62,24 +62,31 @@ content:
     format: yaml-frontmatter
     view:
       primary: title
-      fields: [title, author, rating, date]
+      fields: [title, status, author, date]
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: author, label: Author, type: string }
-      - { name: date, label: Date posted, type: date, required: true }
-      - { name: rating, label: Stars (1–5), type: number, required: true, options: { min: 1, max: 5 } }
+      - name: status
+        label: Status
+        type: select
+        default: finished
+        description: "Change this as you go: Just bought → Currently reading → Finished"
+        options: { values: [ { value: finished, label: Finished }, { value: reading, label: Currently reading }, { value: bought, label: Just bought } ] }
+      - { name: currentPage, label: Page I'm on (while reading), type: number, options: { min: 0 } }
+      - { name: date, label: Date posted (or bought), type: date, required: true }
+      - { name: rating, label: Stars (1–5) – when finished, type: number, options: { min: 1, max: 5 } }
       - { name: cover, label: Cover photo, type: image }
       - { name: tagline, label: One-line feeling, type: string, description: "e.g. a book I couldn’t put down" }
       - { name: genre, label: Genre, type: string }
       - { name: started, label: Started, type: date }
       - { name: finished, label: Finished, type: date }
-      - { name: pages, label: Pages, type: number }
+      - { name: pages, label: Total pages, type: number, description: "Needed for the progress bar" }
       - { name: format, label: Read as, type: select, options: { values: [Paperback, Hardcover, E-book, Audiobook] } }
       - { name: summary, label: In short (no spoilers), type: text }
       - { name: quote, label: Favourite line, type: text }
       - { name: photos, label: Reading vibe photos, type: image, options: { multiple: true } }
-      - { name: body, label: What I thought, type: text, description: "Leave an empty line between paragraphs" }
+      - { name: body, label: "What I thought (or think so far, or why I bought it)", type: text, description: "Leave an empty line between paragraphs" }
 
   - name: watched
     label: Movies & series
