@@ -27,7 +27,7 @@
    PICTURE: hand-drawn line doodles in chocolate ink: a table scene in the hero, menu-card drawings, doodles in the margins
    COLOUR and TYPE: butter paper + periwinkle grid, chocolate ink, lavender, periwinkle and orange bands; Fraunces (soft, wonky) + Caveat notes
    LAYOUT: full-width bands that alternate colour; content up to 1120px; everything stacks into one column on a phone */
-:root{color-scheme:light dark;--shadow:#4B2A1E;--butter:#FFFAE8;--cream:#FFFEF8;--grid:#DDE2F6;--choc:#4B2A1E;--soft:#6E4A3B;--lav:#DCCBF2;--peri:#A4B2E8;--peri2:#8E9EDF;--orange:#F38B55;--line:#4B2A1E}
+:root{color-scheme:light dark;--shadow:#4B2A1E;--butter:#FFFAE8;--cream:#FFFEF8;--grid:#DDE2F6;--choc:#4B2A1E;--soft:#6E4A3B;--lav:#DCCBF2;--peri:#A4B2E8;--peri2:#8E9EDF;--orange:#F38B55;--line:#4B2A1E;--wine:#7C3A45;--sage:#A9BE9C;--sage2:#7F9A73;--mint:#D8EAD6;--blush:#F4D3CC;--mustard:#E8B54A;--coral:#E27D68;--a-coffee:#F6E2A8;--a-watched:#D3DAF5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;overflow-x:clip}
 body{margin:0;background:var(--butter);color:var(--choc);font:17px/1.6 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 50;overflow-x:clip}
@@ -38,7 +38,20 @@ picture{display:contents}
 .band{padding:clamp(40px,6vw,84px) max(5vw,18px);position:relative}
 .in{max-width:1120px;margin:0 auto;position:relative}
 .paper{background-color:var(--butter);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px;background-position:-1px -1px}
-.b-peri{background:var(--peri)}.b-lav{background:var(--lav)}.b-choc{background:var(--choc);color:var(--butter)}.b-orange{background:var(--orange)}
+.b-peri{background:var(--peri)}.b-sage{background:var(--sage)}.b-mint{background:var(--mint)}.b-wine{background:var(--wine);color:#FFF4E4}
+.scallop::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:16px;z-index:3;pointer-events:none;background:radial-gradient(circle at 15px 0,var(--sc) 14.5px,transparent 15.5px) 0 0/30px 16px repeat-x}
+.scallop-t::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;z-index:3;pointer-events:none;background:radial-gradient(circle at 15px 16px,var(--sc) 14.5px,transparent 15.5px) 0 0/30px 16px repeat-x}
+.b-sage.scallop{--sc:var(--sage)}.b-wine.scallop{--sc:var(--wine)}.b-orange.scallop-t{--sc:var(--orange)}
+.arch{display:grid;place-items:end center;width:118px;height:128px;border-radius:999px 999px 16px 16px;background:var(--a,var(--mint));border:1.5px solid var(--choc);padding-bottom:8px}
+.mcard .arch svg{width:104px;height:104px}
+.pagehead .arch{width:clamp(120px,15vw,160px);height:clamp(132px,16.5vw,176px);background:var(--cream)}.pagehead .arch svg{width:80%;height:80%}
+.btn.mustard{background:var(--mustard);color:#4B2A1E;border-color:#4B2A1E}.btn.wine{background:var(--wine);border-color:var(--wine);color:#FFF4E4}
+.bloom{position:absolute;pointer-events:none;display:block}
+.t-books{background:var(--blush);--sc:var(--blush)}.t-coffee{background:var(--a-coffee);--sc:var(--a-coffee)}.t-watched{background:var(--a-watched);--sc:var(--a-watched)}.t-music{background:var(--mint);--sc:var(--mint)}.t-photos{background:var(--lav);--sc:var(--lav)}
+.backrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.backrow .head-fl{margin-bottom:-4px}
+.head-fl{display:flex;align-items:flex-end;gap:2px}.head-fl svg{display:block}
+.hello-vase{flex:0 0 auto;width:120px;height:170px;margin:-10px 0 -20px}
+@media(max-width:700px){.bloom.hide-s{display:none}.hello-vase{width:90px;height:128px}}.b-lav{background:var(--lav)}.b-choc{background:var(--choc);color:var(--butter)}.b-orange{background:var(--orange)}
 .display,h1,h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 h1{margin:6px 0 14px;font-size:clamp(46px,8vw,92px);line-height:.98}
 h2{margin:0 0 14px;font-size:clamp(32px,4.6vw,48px);line-height:1.04}
@@ -252,14 +265,15 @@ footer.bottom small{display:block;max-width:420px;font-size:14px;line-height:1.5
 
 /* ---------- dark mode: the same café at night ---------- */
 @media (prefers-color-scheme: dark){
-:root{--butter:#1C130D;--cream:#2A1C14;--grid:rgba(255,240,210,.055);--choc:#F2E4C8;--soft:#C9B49A;--lav:#463858;--peri:#2E3A64;--peri2:#253056;--orange:#9A4A26;--shadow:#0B0604}
+:root{--butter:#1C130D;--cream:#2A1C14;--grid:rgba(255,240,210,.055);--choc:#F2E4C8;--soft:#C9B49A;--lav:#463858;--peri:#2E3A64;--peri2:#253056;--orange:#9A4A26;--shadow:#0B0604;--wine:#55242C;--sage:#3D4C39;--sage2:#5E7655;--mint:#26352B;--blush:#5B3B3A;--mustard:#C99632;--coral:#A9533F;--a-coffee:#5A3E26;--a-watched:#2E3A64}
+.b-wine{color:#F2E4C8}.arch{--choc:#F2E4C8}
 .b-choc{background:#120B07;color:#F2E4C8}
 .b-orange{background:#7E3C1E}
 .player{background:#120B07;color:#F2E4C8;border:1.5px solid rgba(242,228,200,.35);--lav:#DCCBF2}
 .player .vinyl{border-color:rgba(242,228,200,.5)}
 .bigplay{background:#F38B55;color:#4B2A1E}.bigplay .tri{border-left-color:#4B2A1E}
 /* keepsakes stay paper-coloured, like real postcards, tickets and prints on a dark table */
-.postcard,.bigcard,.polaroid,.slide,.ticket,.sleeve,.cover,.stamp{--choc:#4B2A1E;--cream:#FFFBEF;--soft:#6E4A3B;--orange:#F38B55;--peri:#A4B2E8;--peri2:#8E9EDF;--lav:#DCCBF2;color:#4B2A1E}
+.postcard,.bigcard,.polaroid,.slide,.ticket,.sleeve,.cover,.stamp{--choc:#4B2A1E;--cream:#FFFBEF;--soft:#6E4A3B;--orange:#F38B55;--peri:#A4B2E8;--peri2:#8E9EDF;--lav:#DCCBF2;--wine:#7C3A45;--sage:#A9BE9C;--mint:#D8EAD6;--blush:#F4D3CC;--mustard:#E8B54A;color:#4B2A1E}
 .postcard,.bigcard,.polaroid,.slide{box-shadow:5px 5px 0 #0B0604}
 .ticket{box-shadow:4px 4px 0 #0B0604}
 .frame .hand,.frame .meta{--choc:#F2E4C8}
@@ -419,6 +433,29 @@ img{filter:brightness(.94)}
 
 <symbol id="d-arrow" viewBox="0 0 80 40"><path d="M4 8c18 22 40 26 66 20M62 20l9 8-11 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 
+
+<symbol id="f-daisy" viewBox="0 0 60 60"><g stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round"><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(45 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(90 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(135 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(225 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(270 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="8" fill="#E8B54A"/></g><path d="M27 28.5h.01M32 27h.01M30.5 32h.01" stroke="#4B2A1E" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="f-blossom" viewBox="0 0 60 60"><g stroke="#4B2A1E" stroke-width="1.8"><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(0 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(72 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(144 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(216 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(288 30 30)"/><circle cx="30" cy="30" r="7.5" fill="#E8B54A"/></g></symbol>
+<symbol id="f-tulip" viewBox="0 0 60 130"><g stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 128C30 100 31 78 30 52" fill="none" stroke="#7F9A73" stroke-width="3"/>
+<path d="M30 112C14 104 9 86 12 70c11 8 18 22 18 42z" fill="#A9BE9C"/><path d="M30 96c13-7 18-21 16-34-10 7-15 18-16 34z" fill="#A9BE9C"/>
+<path d="M15 26c-1 17 5 29 15 29s16-12 15-29l-7 7-8-13-8 13z" fill="#7C3A45"/><path d="M30 20c-4 9-4 22 0 35" fill="none" stroke-width="1.4"/></g></symbol>
+<symbol id="f-leaf" viewBox="0 0 60 130"><g stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M32 128C28 96 30 50 40 6" fill="none" stroke="#7F9A73" stroke-width="3"/>
+<path d="M30 100c-14-2-22-12-24-24 12 1 21 10 24 24zM31 72c12-4 19-14 20-26-11 3-18 12-20 26zM33 48c-12-3-18-12-19-23 11 2 17 10 19 23zM37 26c9-5 13-13 13-22-9 4-13 11-13 22z" fill="#A9BE9C"/></g></symbol>
+<symbol id="f-vase" viewBox="0 0 120 170"><g stroke="#4B2A1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 98C58 80 50 68 36 62M60 98c2-18 12-30 26-40M60 98c0-22 0-38 0-52" fill="none" stroke="#7F9A73" stroke-width="3"/>
+<path d="M50 90c-13-2-20-11-21-23 12 2 19 10 21 23zM70 86c11-5 16-14 16-25-10 4-15 12-16 25z" fill="#A9BE9C"/>
+<g transform="translate(15.4 24.4) scale(.62)"><path d="M15 26c-1 17 5 29 15 29s16-12 15-29l-7 7-8-13-8 13z" fill="#7C3A45" stroke-width="3.2"/></g>
+<g transform="translate(69.4 20.4) scale(.62)"><path d="M15 26c-1 17 5 29 15 29s16-12 15-29l-7 7-8-13-8 13z" fill="#E27D68" stroke-width="3.2"/></g>
+<g transform="translate(41.4 11.4) scale(.62)"><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(45 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(90 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(135 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(225 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(270 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="8" fill="#E8B54A" stroke-width="3"/></g>
+<path d="M40 98h40c2 8 10 14 12 30 2 18-10 38-32 38S26 146 28 128c2-16 10-22 12-30z" fill="#F4D3CC"/>
+<path d="M36 98h48" stroke-width="2.4"/>
+<g fill="#7C3A45" stroke="none"><circle cx="46" cy="118" r="4"/><circle cx="64" cy="112" r="4"/><circle cx="78" cy="126" r="4"/><circle cx="54" cy="136" r="4"/><circle cx="72" cy="148" r="4"/><circle cx="42" cy="146" r="3.4"/><circle cx="84" cy="144" r="3"/></g></g></symbol>
+<ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(45 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(90 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(135 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(225 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(270 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="8" fill="#E8B54A" stroke-width="4"/></g>
+<path d="M40 98h40c2 8 10 14 12 30 2 18-10 38-32 38S26 146 28 128c2-16 10-22 12-30z" fill="#F4D3CC"/>
+<path d="M36 98h48" stroke-width="2.4"/>
+<g fill="#7C3A45" stroke="none"><circle cx="46" cy="118" r="4"/><circle cx="64" cy="112" r="4"/><circle cx="78" cy="126" r="4"/><circle cx="54" cy="136" r="4"/><circle cx="72" cy="148" r="4"/><circle cx="42" cy="146" r="3.4"/><circle cx="84" cy="144" r="3"/></g></g></symbol>
 <symbol id="d-scene" viewBox="0 0 560 470"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M18 120C150 96 410 96 542 120"/>
 <path d="M18 120c-6 40-10 90-12 150M542 120c6 40 10 90 12 150" stroke-width="1.5"/>
@@ -438,9 +475,8 @@ img{filter:brightness(.94)}
 <use href="#d-croissant" x="352" y="282" width="118" height="118"/>
 <use href="#d-polaroid" x="430" y="0" width="128" height="128"/>
 <use href="#d-ticket" x="150" y="148" width="120" height="120"/>
-<use href="#d-sprig" x="20" y="0" width="70" height="140"/>
-<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M28 132c0-18 6-26 20-26s20 8 20 26z"/><path d="M34 112h28"/></g>
+<use href="#f-vase" x="6" y="2" width="84" height="120"/>
+<use href="#f-daisy" x="460" y="372" width="40" height="40"/>
 <g font-family="Caveat, cursive" font-size="26" fill="currentColor" stroke="var(--scene-bg,#FFF6D5)" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
 <text x="96" y="452">a good book</text>
 <text x="468" y="256" font-size="24" transform="rotate(-6 468 256)"><tspan>iced latte,</tspan><tspan x="476" dy="25">always</tspan></text>
@@ -457,7 +493,7 @@ img{filter:brightness(.94)}
 </nav>
 </div></header>
 <main id="view" aria-live="polite"><p class="muted" style="padding:96px 18px;text-align:center">Opening the notebook…</p></main>
-<footer class="bottom band b-orange"><div class="in">
+<footer class="bottom band b-orange scallop-t"><div class="in">
 <div style="max-width:440px">
 <a class="logo" href="#home" style="font-size:32px"><svg class="doodle" aria-hidden="true"><use href="#d-cup"/></svg>Postcard from Mai</a>
 <p class="hand" style="font-size:26px;margin:10px 0 14px">a postcard a day keeps the burnout away</p>
@@ -465,7 +501,7 @@ img{filter:brightness(.94)}
 </div>
 <div class="follow"><div class="label">Follow along</div><p>New postcards every weekend,<br><b>Friday &amp; Saturday</b>.</p><div class="socials"><a class="soon ig" href="https://www.instagram.com/postcardfrommai/" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@postcardfrommai</a><a class="soon" href="https://www.tiktok.com/@postcardfrommai" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TikTok</a></div></div>
 <nav aria-label="Footer"><a href="#books">Books</a><a href="#coffee">Coffee</a><a href="#watched">Watched</a><a href="#music">Music</a><a href="#photos">Photos</a><a href="#about">About</a></nav>
-<svg class="doodle" aria-hidden="true" style="width:120px;height:120px"><use href="#d-croissant"/></svg>
+<div style="display:flex;align-items:flex-end;gap:4px"><svg class="doodle" aria-hidden="true" style="width:120px;height:120px"><use href="#d-croissant"/></svg><svg aria-hidden="true" style="width:46px;height:46px"><use href="#f-daisy"/></svg><svg aria-hidden="true" style="width:34px;height:34px;margin-bottom:30px"><use href="#f-blossom"/></svg></div>
 </div></footer>
 <script>
 {
@@ -491,7 +527,7 @@ const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p
 const short = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
 const empty = (icon, line, sub) => `<div class="empty">${dd(icon)}<div class="hand">${esc(line)}</div><p style="margin:6px 0 0" class="muted">${esc(sub)}</p></div>`;
 const tags = list => (Array.isArray(list) ? list : []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
-const back = (href, label) => `<a class="back" href="#${href}">← ${esc(label)}</a>`;
+const back = (href, label) => `<div class="backrow"><a class="back" href="#${href}">← ${esc(label)}</a><span class="head-fl" aria-hidden="true">${dd('f-leaf', '', 'width:20px;height:44px')}${dd('f-tulip', '', 'width:22px;height:48px')}${dd('f-daisy', '', 'width:24px;height:24px')}</span></div>`;
 const band = (cls, inner, extra = '') => `<section class="band ${cls}">${extra}<div class="in">${inner}</div></section>`;
 
 let all = [], about = {}, rollTag = '';
@@ -536,6 +572,8 @@ const SECTIONS = [
   ['photos', 'Photos', 'e-photos', 'photo', 'little things I stopped for', ['photo', 'photos']]
 ];
 const nextCard = (n = 1) => `<div class="next" style="--span:${Math.max(1, 3 - n)}">${dd('d-polaroid')}<div class="hand" style="font-size:27px;line-height:1.1">the next postcard lands this weekend</div><p class="muted" style="margin:6px 0 0;font-size:15px">New posts every Friday &amp; Saturday</p></div>`;
+const ARCH = {books: 'var(--blush)', coffee: 'var(--a-coffee)', watched: 'var(--a-watched)', music: 'var(--mint)', photos: 'var(--lav)'};
+const ARCH_ICON = {'e-books': 'books', 'e-coffee': 'coffee', 'e-watched': 'watched', 'e-music': 'music', 'e-photos': 'photos'};
 const countLine = (type, words) => { const n = of(type).length; return n ? `${n} ${n === 1 ? words[0] : words[1]}` : 'coming soon'; };
 
 /* ---------- home ---------- */
@@ -547,7 +585,7 @@ function home() {
     ? `<a class="feature sticker" href="${link(top)}">${coverEl(top)}<div><div class="label">Book · Finished ${esc(day(top.finished || top.date))}</div><div class="display" style="font-size:clamp(34px,5vw,46px);line-height:1;margin:10px 0 12px">${esc(top.title)}</div><div style="font-size:22px">${stars(top.rating)}</div><p style="margin:14px 0 0">${esc(short(top.review, 220))}</p></div></a>`
     : '';
   const rest = feature ? latest.slice(1, 10) : latest.slice(0, 9);
-  const words = '<span>a postcard a day keeps the burnout away</span><span>' + dd('d-sparkle') + '</span><span>books</span><span>' + dd('d-sparkle') + '</span><span>coffee</span><span>' + dd('d-sparkle') + '</span><span>films &amp; series</span><span>' + dd('d-sparkle') + '</span><span>music</span><span>' + dd('d-sparkle') + '</span><span>photos</span><span>' + dd('d-sparkle') + '</span>';
+  const words = '<span>a postcard a day keeps the burnout away</span><span>' + dd('f-daisy') + '</span><span>books</span><span>' + dd('f-daisy') + '</span><span>coffee</span><span>' + dd('f-daisy') + '</span><span>films &amp; series</span><span>' + dd('f-daisy') + '</span><span>music</span><span>' + dd('f-daisy') + '</span><span>photos</span><span>' + dd('f-daisy') + '</span>';
   const aboutLine = short(String(about.text || '').split(/\n\s*\n/)[0], 170);
   return band('paper', `<div class="hero">
       <div class="hero-text"><div class="hand">little postcards from ordinary days</div><h1>Books, coffee &amp; <span class="it">small days.</span></h1><p class="lead">What I’m reading, sipping, watching and listening to, and the small things in between.</p></div>
@@ -555,13 +593,13 @@ function home() {
       <div class="scene-wrap"><svg class="scene doodle" viewBox="0 0 560 470" role="img" aria-label="A sketch of a café table with a book, a coffee, a croissant, a ticket and a polaroid"><use href="#d-scene"/></svg></div>
     </div>`)
   + `<div class="ribbon" aria-hidden="true"><div class="track">${words}${words}</div></div>`
-  + band('b-peri', `<div class="head"><div><div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Five little corners of <span class="it">one cozy notebook.</span></h2></div></div>
-      <div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div>${dd(s[2])}<div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div><div class="count">${countLine(s[3], s[5])}</div></a>`).join('')}</div>`,
+  + band('b-sage scallop', `<div class="head"><div><div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Five little corners of <span class="it">one cozy notebook.</span></h2></div></div>
+      <div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div><div class="arch" style="--a:${ARCH[s[0]]}">${dd(s[2])}</div><div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div><div class="count">${countLine(s[3], s[5])}</div></a>`).join('')}</div>`,
       dd('d-sprig', 'side', 'left:calc(50% - 680px);top:60px;width:80px;height:160px') + dd('d-swirl', 'side', 'right:calc(50% - 660px);bottom:50px;width:64px;height:64px'))
-  + `<section class="band" id="latest">${dd('d-popcorn', 'side', 'right:calc(50% - 690px);top:80px;width:96px;height:96px')}<div class="in"><div class="head"><div><div class="label">Fresh from the notebook</div><h2 style="margin:8px 0 0">The latest <span class="it">postcards</span></h2></div></div>
+  + `<section class="band" id="latest">${dd('d-popcorn', 'side', 'right:calc(50% - 690px);top:80px;width:96px;height:96px')}<div class="in"><div class="head"><div><div class="label">Fresh from the notebook</div><h2 style="margin:8px 0 0">The latest <span class="it">postcards</span></h2></div><div class="head-fl" aria-hidden="true">${dd('f-leaf', '', 'width:30px;height:66px')}${dd('f-tulip', '', 'width:34px;height:74px')}${dd('f-daisy', '', 'width:34px;height:34px')}</div></div>
       ${latest.length ? feature + `<div class="grid">${rest.map(card).join('')}${rest.length < 3 ? nextCard(rest.length) : ''}</div>` : empty('d-polaroid', 'The first postcard is on its way.', 'Books, cafés, films and small days will show up here.')}</div></section>`
-  + (potd ? band('b-choc', `<a class="potd" href="${link(potd)}"><div class="polaroid${shotsOf(potd).length > 1 ? ' stack' : ''}"><div class="pic">${pic(potd.photo, potd.caption || 'Photo of the day')}</div><div class="hand">${esc(potd.caption)}</div></div><div><div class="label" style="color:#F9D98B">Photo of the day · ${esc(day(potd.date))}</div><div class="display" style="font-size:clamp(34px,5vw,48px);line-height:1;margin:10px 0 16px">${esc(potd.title || potd.caption)}</div><span class="btn soft">See the camera roll →</span></div></a>`) : '')
-  + band('b-lav', `<div style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between"><div style="flex:1 1 420px"><div class="hand" style="font-size:28px">hello,</div><h2 style="margin:0 0 10px">${esc(about.heading || 'I’m Mai')}</h2><p style="margin:0;font-size:18px;max-width:52ch">${esc(aboutLine)}</p></div><a class="btn" href="#about">More about me →</a></div>`);
+  + (potd ? band('b-wine scallop', `<a class="potd" href="${link(potd)}"><div class="polaroid${shotsOf(potd).length > 1 ? ' stack' : ''}"><div class="pic">${pic(potd.photo, potd.caption || 'Photo of the day')}</div><div class="hand">${esc(potd.caption)}</div></div><div><div class="label" style="color:#F9D98B">Photo of the day · ${esc(day(potd.date))}</div><div class="display" style="font-size:clamp(34px,5vw,48px);line-height:1;margin:10px 0 16px">${esc(potd.title || potd.caption)}</div><span class="btn mustard">See the camera roll →</span></div></a>`) : '')
+  + band('b-mint', `<div style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between">${dd('f-vase', 'hello-vase')}<div style="flex:1 1 360px"><div class="hand" style="font-size:28px">hello,</div><h2 style="margin:0 0 10px">${esc(about.heading || 'I’m Mai')}</h2><p style="margin:0;font-size:18px;max-width:52ch">${esc(aboutLine)}</p></div><a class="btn wine" href="#about">More about me →</a></div>`);
 }
 
 /* ---------- section pages ---------- */
@@ -575,7 +613,7 @@ function booksPage(list, meta) {
     + band(reading.length || bought.length ? '' : '', done.length ? `<div class="head"><div><div class="label">Finished</div><h2 style="margin:8px 0 0">Read &amp; <span class="it">rated</span></h2></div></div><div class="grid">${done.map(finishedCard).join('')}</div>` : empty('e-books', 'No finished books yet.', 'The first review is coming soon.'));
 }
 function pageHead(icon, eyebrow, title, sub) {
-  return band('paper', `<div class="pagehead">${dd(icon)}<div><div class="hand" style="font-size:28px">${eyebrow}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:10px 0 0">${esc(sub)}</p>` : ''}</div></div>`);
+  return band(ARCH_ICON[icon] ? `t-${ARCH_ICON[icon]} scallop` : 'paper', `<div class="pagehead">${ARCH_ICON[icon] ? `<div class="arch" style="--a:${ARCH[ARCH_ICON[icon]]}">${dd(icon)}</div>` : dd(icon)}<div><div class="hand" style="font-size:28px">${eyebrow}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:10px 0 0">${esc(sub)}</p>` : ''}</div></div>`);
 }
 function section(t) {
   const meta = {
@@ -612,7 +650,7 @@ function bookPage(e) {
   const eyebrow = e.tagline || {reading: 'currently reading', bought: 'new on the shelf'}[st] || '';
   const top = st === 'finished' ? `<div style="font-size:28px;margin-top:12px">${stars(e.rating)}</div>` : st === 'reading' ? `<div class="progress-box">${pbar(e, true)}</div>` : `<div class="tag" style="margin-top:14px;background:var(--orange)">just bought ✦ up next</div>`;
   const heading = {finished: 'What I thought', reading: 'What I think so far', bought: 'Why I picked it up'}[st];
-  return band('paper', `${back('books', 'All books')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:flex-end">${coverEl(e, 'flex:0 0 min(240px,60vw);box-shadow:6px 6px 0 var(--shadow)')}
+  return band('t-books scallop', `${back('books', 'All books')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:flex-end">${coverEl(e, 'flex:0 0 min(240px,60vw);box-shadow:6px 6px 0 var(--shadow)')}
     <div style="flex:1 1 380px">${eyebrow ? `<div class="hand" style="font-size:28px">${esc(eyebrow)}</div>` : ''}<h1>${esc(e.title)}</h1><div style="font-size:19px">${esc(e.author)}</div>${top}</div></div>`)
   + band('', `${facts.length ? `<div class="strip" style="margin-top:0">${facts.map(f => `<div><small class="label">${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join('')}</div>` : ''}
     <div class="cols" style="padding-top:12px">${e.summary ? `<div><h2>In short</h2><p class="muted" style="margin:0;line-height:1.7">${esc(e.summary)}</p></div>` : ''}${e.review ? `<div class="wide prose"><h2>${heading}</h2>${paras(e.review)}</div>` : ''}</div>
@@ -624,7 +662,7 @@ function coffeePage(e) {
   const s = e.scores || {};
   const rows = [['Coffee', s.coffee], ['Vibe', s.vibe], ['Seating', s.seating], ['Good for reading', s.reading], ['Wi-Fi', s.wifi]].filter(r => r[1] != null);
   const lines = [['Ordered', e.ordered], ['Spent', e.spent], ['With', e.with]].filter(l => l[1]);
-  return band('paper', `${back('coffee', 'All postcards')}<div style="text-align:center;padding:4px 0 30px"><div class="hand" style="font-size:28px">a postcard from</div><h1>${esc(e.title)}</h1></div>
+  return band('t-coffee scallop', `${back('coffee', 'All postcards')}<div style="text-align:center;padding:4px 0 30px"><div class="hand" style="font-size:28px">a postcard from</div><h1>${esc(e.title)}</h1></div>
   <div class="bigcard"><div class="front">${pic(e.photo, e.title)}${e.area ? `<div class="greet" style="font-size:32px;right:16px">Greetings from ${esc(e.area)}</div>` : ''}</div>
   <div class="backside"><div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div class="postmark"><b>Visited</b><span>${esc(day(e.date))}</span><b>${esc(e.city || '')}</b></div><div class="stamp"><div>${esc(e.rating)}<small>OUT OF 10</small></div></div></div>
   <p class="note">${esc(e.note)}</p><div class="lines" style="margin-top:auto">${lines.map(l => `<div><b>${esc(l[0])}</b>${esc(l[1])}</div>`).join('')}</div><div class="hand" style="text-align:right;font-size:30px">— Mai</div></div></div>`)
@@ -634,7 +672,7 @@ function coffeePage(e) {
 
 function watchedPage(e) {
   const facts = [['Type', e.kind === 'series' ? 'Series' + (e.season ? ' · ' + e.season : '') : 'Film'], ['Watched', day(e.date)], ['Where', e.where], ['Progress', e.progress]].filter(f => f[1]);
-  return band('paper', `${back('watched', 'Everything I’ve watched')}<div style="text-align:center;padding:4px 0 30px"><div class="hand" style="font-size:28px">kept the ticket</div><h1>${esc(e.title)}</h1></div>
+  return band('t-watched scallop', `${back('watched', 'Everything I’ve watched')}<div style="text-align:center;padding:4px 0 30px"><div class="hand" style="font-size:28px">kept the ticket</div><h1>${esc(e.title)}</h1></div>
   <div class="ticket bigticket"><div class="main"><div class="poster">${pic(e.poster, 'Poster for ' + e.title, '150px')}</div><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:14px"><div class="label">Admit one</div><div class="display" style="font-size:38px;line-height:1">${esc(e.title)}</div><div class="facts" style="margin-top:auto">${facts.map(f => `<div><small class="label" style="font-size:10px">${esc(f[0])}</small>${esc(f[1])}</div>`).join('')}</div></div></div>
   <div class="stub"><div class="label" style="font-size:10px">My rating</div><div class="score">${clamp(e.rating, 5)}<span style="font-size:26px">/5</span></div>${e.verdict ? `<div class="hand" style="font-size:24px">${esc(e.verdict)}</div>` : ''}</div></div>`)
   + band('', `<div class="cols" style="padding-top:0"><div class="wide prose"><h2>What I thought</h2>${paras(e.review)}</div>
@@ -646,9 +684,9 @@ function photoPage(e) {
   const alt = e.caption || e.title || 'Photo';
   const info = `<div class="label">${esc(full(e.date))}${e.time ? ' · ' + esc(e.time) : ''}</div><div class="display" style="font-size:clamp(34px,5vw,48px);line-height:1;margin:10px 0 14px">${esc(e.title || e.caption)}</div>${e.note ? `<p class="muted">${esc(e.note)}</p>` : ''}<div>${tags(e.tags)}</div>`;
   if (shots.length < 2) {
-    return band('paper', `${back('photos', 'The camera roll')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:center;padding-top:10px"><div class="polaroid" style="flex:3 1 420px"><div class="pic" style="aspect-ratio:auto">${pic(e.photo, alt)}</div><div class="hand">${esc(e.caption)}</div></div><div style="flex:2 1 260px">${info}</div></div>`);
+    return band('t-photos scallop', `${back('photos', 'The camera roll')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:center;padding-top:10px"><div class="polaroid" style="flex:3 1 420px"><div class="pic" style="aspect-ratio:auto">${pic(e.photo, alt)}</div><div class="hand">${esc(e.caption)}</div></div><div style="flex:2 1 260px">${info}</div></div>`);
   }
-  return band('paper', `${back('photos', 'The camera roll')}
+  return band('t-photos scallop', `${back('photos', 'The camera roll')}
   <div class="gallery"><div class="gtrack" tabindex="0" aria-label="Photos, swipe or use the arrow keys">${shots.map((p, i) => `<figure class="slide${i % 2 ? ' r' : ''}">${pic(p, `${alt} (${i + 1} of ${shots.length})`, '(max-width: 600px) 94vw, 900px', i < 2)}${i === 0 && e.caption ? `<figcaption class="hand">${esc(e.caption)}</figcaption>` : `<figcaption class="hand" aria-hidden="true">&nbsp;</figcaption>`}</figure>`).join('')}</div>
   <div class="gnav"><button class="gbtn" data-gal="-1" aria-label="Previous photo">←</button><span class="hand gcount" aria-live="polite">1 / ${shots.length}</span><button class="gbtn" data-gal="1" aria-label="Next photo">→</button></div></div>
   <div style="max-width:680px;margin:28px auto 0;text-align:center">${info}</div>`);
@@ -662,7 +700,7 @@ function musicPage(e) {
     ? `<button class="bigplay" data-play aria-label="Play a preview of ${esc(e.title)}"><span class="tri" aria-hidden="true"></span></button>`
     : listen ? `<a class="bigplay" href="${esc(listen)}" target="_blank" rel="noopener noreferrer" aria-label="Listen to ${esc(e.title)}"><span class="tri" aria-hidden="true"></span></a>`
     : `<span class="bigplay off" aria-hidden="true"><span class="tri" style="border-left-color:var(--butter);opacity:.5"></span></span>`;
-  return band('paper', `${back('music', 'The record shelf')}
+  return band('t-music scallop', `${back('music', 'The record shelf')}
   <div class="np">
     <div><div class="player" data-player data-src="${pl ? esc(pl.src) : ''}" data-h="${pl ? pl.h : 0}" data-name="${pl ? esc(pl.name) : ''}" data-title="${esc(e.title)}">
       <div class="status"><span>♪ now playing</span><span class="batt">82% <b></b></span></div>
@@ -686,12 +724,12 @@ function musicPage(e) {
 function aboutPage() {
   const a = about || {};
   const now = [['Reading', a.reading], ['Drinking', a.drinking], ['Watching', a.watching], ['Listening to', a.listening]].filter(f => f[1]);
-  return band('paper', `<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+  return band('t-music scallop', `<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
     ${src(a.photo) ? `<div class="polaroid" style="flex:0 1 320px"><div class="pic" style="aspect-ratio:4/5">${pic(a.photo, 'A photo from Mai')}</div><div class="hand">${esc(a.caption || 'hi, it’s me')}</div>${a.credit ? `<div style="position:absolute;left:18px;right:18px;bottom:-30px;font-size:13px" class="muted">${esc(a.credit)}</div>` : ''}</div>` : dd('d-sprig', '', 'width:110px;height:220px;flex:none')}
     <div style="flex:1 1 360px"><div class="hand" style="font-size:30px">hello,</div><h1>${esc(a.heading || 'I’m Mai')}</h1><div class="prose">${paras(a.text)}</div></div></div>`)
   + (now.length ? band('b-lav', `<h2>Currently</h2><div class="strip" style="margin:0">${now.map(f => `<div><small class="label">${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join('')}</div>`) : '')
   + band('b-lav', `<div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between"><div><div class="label">Follow along</div><h2 style="margin:8px 0 0">New postcards every <span class="it">Friday &amp; Saturday.</span></h2></div><div class="btns"><a class="btn" href="https://www.instagram.com/postcardfrommai/" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Follow @postcardfrommai</a><a class="btn soft" href="https://www.tiktok.com/@postcardfrommai" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TikTok</a></div></div>`)
-  + band('b-peri', `<div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Pull up a chair.</h2><div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div>${dd(s[2])}<div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div></a>`).join('')}</div>`);
+  + band('b-sage', `<div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Pull up a chair.</h2><div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div><div class="arch" style="--a:${ARCH[s[0]]}">${dd(s[2])}</div><div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div></a>`).join('')}</div>`);
 }
 
 /* ---------- envelope opening on every post (add ?noenvelope to a link to skip it) ---------- */
