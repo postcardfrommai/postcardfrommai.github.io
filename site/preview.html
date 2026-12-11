@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard from Mai</title>
+<meta name="description" content="A little online journal: books, coffee shops, films and series, music and photos. A postcard a day keeps the burnout away.">
+<meta name="theme-color" content="#FFFAE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C130D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Postcard from Mai">
+<meta property="og:title" content="Postcard from Mai">
+<meta property="og:description" content="Books, coffee, films & music. A postcard a day keeps the burnout away.">
+<meta property="og:url" content="https://postcardfrommai.github.io/">
+<meta property="og:image" content="https://postcardfrommai.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://gc.zgo.at">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Caveat:wght@500;600&display=swap">
+<style>
+/* VOICE: cozy, playful, a little handwritten: a sketchbook journal, never a corporate blog
+   IDEA: a café table sketched in ink on grid paper; each section is a keepsake (postcard, ticket, polaroid, notebook)
+   PICTURE: hand-drawn line doodles in chocolate ink: a table scene in the hero, menu-card drawings, doodles in the margins
+   COLOUR and TYPE: butter paper + periwinkle grid, chocolate ink, lavender, periwinkle and orange bands; Fraunces (soft, wonky) + Caveat notes
+   LAYOUT: full-width bands that alternate colour; content up to 1120px; everything stacks into one column on a phone */
+:root{color-scheme:light dark;--shadow:#4B2A1E;--butter:#FFFAE8;--cream:#FFFEF8;--grid:#DDE2F6;--choc:#4B2A1E;--soft:#6E4A3B;--lav:#DCCBF2;--peri:#A4B2E8;--peri2:#8E9EDF;--orange:#F38B55;--line:#4B2A1E;--wine:#7C3A45;--sage:#A9BE9C;--sage2:#7F9A73;--mint:#D8EAD6;--blush:#F4D3CC;--mustard:#E8B54A;--coral:#E27D68;--a-coffee:#F6E2A8;--a-watched:#CBD3F3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;overflow-x:clip}
+body{margin:0;background:var(--butter);color:var(--choc);font:17px/1.6 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 50;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--choc);outline-offset:3px;border-radius:6px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:contents}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px);position:relative}
+.in{max-width:1120px;margin:0 auto;position:relative}
+.paper{background-color:var(--butter);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px;background-position:-1px -1px}
+.b-peri{background:var(--peri)}.b-sage{background:var(--sage)}.b-mint{background:var(--mint)}.b-wine{background:var(--wine);color:#FFF4E4}
+.scallop::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:16px;z-index:3;pointer-events:none;background:radial-gradient(circle at 15px 0,var(--sc) 14.5px,transparent 15.5px) 0 0/30px 16px repeat-x}
+.scallop-t::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;z-index:3;pointer-events:none;background:radial-gradient(circle at 15px 16px,var(--sc) 14.5px,transparent 15.5px) 0 0/30px 16px repeat-x}
+.b-sage.scallop{--sc:var(--sage)}.b-wine.scallop{--sc:var(--wine)}.b-orange.scallop-t{--sc:var(--orange)}
+.arch{display:grid;place-items:end center;width:118px;height:128px;border-radius:999px 999px 16px 16px;background:var(--a,var(--mint));border:1.5px solid var(--choc);padding-bottom:8px}
+.mcard .arch svg{width:104px;height:104px}
+.pagehead .arch{width:clamp(120px,15vw,160px);height:clamp(132px,16.5vw,176px)}.pagehead .arch svg{width:88%;height:auto}
+.btn.mustard{background:var(--mustard);color:#4B2A1E;border-color:#4B2A1E}.btn.wine{background:var(--wine);border-color:var(--wine);color:#FFF4E4}
+.bloom{position:absolute;pointer-events:none;display:block}
+.head-fl{display:flex;align-items:flex-end;gap:2px}.head-fl svg{display:block}
+.hello-vase{flex:0 0 auto;width:120px;height:170px;margin:-10px 0 -20px}
+@media(max-width:700px){.bloom.hide-s{display:none}.hello-vase{width:90px;height:128px}}.b-lav{background:var(--lav)}.b-choc{background:var(--choc);color:var(--butter)}.b-orange{background:var(--orange)}
+.display,h1,h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h1{margin:6px 0 14px;font-size:clamp(46px,8vw,92px);line-height:.98}
+h2{margin:0 0 14px;font-size:clamp(32px,4.6vw,48px);line-height:1.04}
+.it{font-style:italic}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.label{font-family:Fraunces,serif;font-weight:650;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.muted{color:var(--soft)}
+.doodle{color:var(--choc);display:block}
+/* header */
+header.top{background:var(--butter);border-bottom:1.5px solid var(--choc);padding:14px max(5vw,18px)}
+header.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 26px}
+.logo{display:flex;align-items:center;gap:8px;font:italic 650 28px/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.logo svg{width:34px;height:34px}
+nav.menu{display:flex;flex-wrap:wrap;gap:0 20px}
+nav.menu a{padding:10px 0;font-size:12.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase}
+nav.menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--choc);background:var(--choc);color:var(--butter);font:650 13px Fraunces,serif;letter-spacing:.1em;text-transform:uppercase}
+.btn.soft{background:var(--lav);color:var(--choc)}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--choc);background:var(--cream);color:var(--choc);font:600 14px Fraunces,serif;cursor:pointer}
+.chip.on{background:var(--choc);color:var(--butter)}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;border:1.5px solid var(--choc);background:var(--lav);font-size:14px;margin:0 6px 8px 0}
+.stars{letter-spacing:3px}.off{opacity:.25}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"text scene" "btns scene";column-gap:clamp(24px,4vw,56px);row-gap:0;align-items:end}
+.hero-text{grid-area:text}.hero-btns{grid-area:btns;align-self:start}.scene-wrap{grid-area:scene;align-self:center}
+.when-ig{flex-basis:100%;padding-left:24px;text-decoration:underline;text-underline-offset:3px;font-size:19px}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:18px 0 0;font:600 21px/1.2 Caveat,cursive}
+.hero .hand{font-size:clamp(24px,2.6vw,30px)}
+.lead{font-size:clamp(18px,1.8vw,21px);margin:0 0 26px;max-width:34ch}
+.scene{width:100%;height:auto;--scene-bg:var(--butter)}
+/* ribbon */
+.ribbon{background:var(--lav);border-block:1.5px solid var(--choc);transform:rotate(-1.6deg);margin:-14px -2vw 0;overflow:hidden;position:relative;z-index:2}
+.ribbon .track{display:flex;width:max-content;gap:28px;padding:12px 0;font:italic 600 19px Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;white-space:nowrap}
+.ribbon .track span{display:inline-flex;align-items:center;gap:28px}
+.ribbon svg{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.ribbon .track{animation:roll 38s linear infinite}@keyframes roll{to{transform:translateX(-50%)}}}
+/* menu cards */
+.menu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:28px}
+.mcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--cream);border:1.5px solid var(--choc);border-radius:22px;padding:22px 16px 20px;box-shadow:4px 4px 0 var(--shadow);transition:transform .2s}
+.mcard svg{width:112px;height:112px}
+.mcard .count{font-size:14px;color:var(--soft)}
+.mcard:hover{transform:translateY(-3px)}
+.side{position:absolute;pointer-events:none;color:var(--choc);opacity:.9}
+@media(max-width:1400px){.side{display:none}}
+/* section heads */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:28px}
+.head p{margin:0;max-width:42ch}
+.pagehead{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
+.pagehead svg{width:clamp(110px,14vw,150px);height:auto}
+.pagehead h1{margin:0}
+/* grids & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px;align-items:start}
+.next{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:280px;padding:28px 22px;border:2px dashed var(--choc);border-radius:20px;background:rgba(255,251,236,.6)}
+.next svg{width:84px;height:84px}
+@media(min-width:1040px){.grid .next{grid-column:span var(--span)}}
+.empty{padding:52px 24px;text-align:center;border:2px dashed var(--choc);border-radius:24px;background:var(--cream)}
+.empty .hand{font-size:30px}
+.empty svg{width:90px;height:90px;margin:0 auto 6px}
+.sticker{border:1.5px solid var(--choc);border-radius:20px;box-shadow:4px 4px 0 var(--shadow)}
+.card-title{margin:6px 0 4px;font:600 27px/1.06 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.bookcard{display:flex;gap:18px;background:var(--cream);padding:20px}
+.cover{background:var(--tone,#A4B2E8);border:1.5px solid var(--choc);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;aspect-ratio:2/3}
+.cover:has(img){padding:0}
+.cover span{font:600 15px/1.08 Fraunces,serif}
+.bookcard .cover{flex:0 0 96px}
+.pbar{position:relative;height:12px;margin-top:12px;border:1.5px solid var(--choc);border-radius:999px;background:var(--cream);overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-right:1.5px solid var(--choc)}
+.pbar.big{height:20px;margin-top:18px;max-width:460px}
+.pnum{margin-top:6px;font-size:14px;color:var(--soft)}.pnum b{color:var(--choc)}
+.progress-box .pnum{font:600 22px Caveat,cursive;color:var(--choc)}
+.bookcard.reading{position:relative}
+.bookcard.reading::after{content:"";position:absolute;top:-1.5px;right:22px;width:18px;height:40px;background:var(--orange);border:1.5px solid var(--choc);border-top:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.shelf{display:flex;align-items:flex-end;gap:20px;overflow-x:auto;padding:6px 4px 0;scrollbar-width:thin;border-bottom:10px solid var(--choc);box-shadow:0 6px 0 rgba(75,42,30,.25)}
+.spine{flex:0 0 120px;display:flex;flex-direction:column;justify-content:flex-end}
+.spine .cover{box-shadow:4px 4px 0 var(--shadow);transition:transform .2s}
+.spine .cover span{font-size:14px}
+.spine .hand{font-size:18px;line-height:1.1;margin:0 0 8px}
+@media(prefers-reduced-motion:no-preference){.spine:hover .cover{transform:translateY(-6px) rotate(-2deg)}}
+.feature{display:flex;flex-wrap:wrap;gap:36px;align-items:center;padding:clamp(22px,4vw,38px);background:var(--cream);margin-bottom:30px}
+.feature .cover{flex:0 0 180px}.feature .cover span{font-size:24px}
+.feature>div:last-child{flex:1 1 320px}
+.postcard{display:block;background:var(--cream);padding:12px;border:1.5px solid var(--choc);border-radius:6px;box-shadow:4px 4px 0 var(--shadow)}
+.postcard .front{position:relative;aspect-ratio:4/3;background:var(--peri);overflow:hidden;border-radius:2px}
+.greet{position:absolute;left:12px;right:84px;bottom:10px;font:italic 600 24px/1.05 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:#FFFBEC;text-shadow:0 1px 10px rgba(40,20,10,.5)}
+.stamp{position:absolute;top:10px;right:10px;padding:4px;background:var(--cream);border:2px dashed var(--choc)}
+.stamp div{background:var(--orange);color:var(--choc);width:58px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 25px/1 Fraunces,serif}
+.stamp small{font:650 9px Fraunces,serif;letter-spacing:.1em;margin-top:4px}
+.postcard p{margin:8px 0 0;font:600 23px/1.2 Caveat,cursive}
+.ticket{display:flex;background:var(--peri);border:1.5px solid var(--choc);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--shadow)}
+.ticket .main{flex:1;padding:20px 22px;min-width:0}
+.ticket .stub{flex:0 0 86px;border-left:2px dashed var(--choc);background:var(--peri2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ticket .score{font:700 40px/1 Fraunces,serif}
+.record{display:block;background:var(--cream);border:1.5px solid var(--choc);border-radius:22px;padding:18px 18px 16px;box-shadow:4px 4px 0 var(--shadow)}
+.disc{position:relative;width:70%;aspect-ratio:1;margin-bottom:16px}
+.sleeve{position:absolute;inset:0;z-index:2;background:var(--tone,#DCCBF2);border:1.5px solid var(--choc);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;box-shadow:3px 3px 0 var(--shadow)}
+.sleeve:has(img){padding:0}
+.sleeve .s-title{font:italic 650 clamp(20px,2.4vw,26px)/1.02 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.sleeve .s-side{display:flex;justify-content:space-between;align-items:center;font:700 10px Fraunces,serif;letter-spacing:.14em;text-transform:uppercase}
+.vinyl{position:absolute;top:5%;bottom:5%;left:34%;aspect-ratio:1;z-index:1;border-radius:50%;border:1.5px solid var(--choc);background:radial-gradient(circle at 50% 50%,transparent 0 31%,rgba(255,246,213,.12) 31.5% 32%,transparent 32.5% 44%,rgba(255,246,213,.1) 44.5% 45%,transparent 45.5% 58%,rgba(255,246,213,.1) 58.5% 59%,transparent 59.5%),repeating-radial-gradient(circle,#2E1A12 0 1.5px,#3A2218 1.5px 3px);display:grid;place-items:center;transition:transform .6s ease}
+.vinyl::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;border:1.5px solid #2E1A12;background:radial-gradient(circle,var(--cream) 0 7%,var(--choc) 8% 11%,var(--tone,#F38B55) 12%)}
+.vinyl::before{content:"";position:absolute;inset:8%;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 40%)}
+@media(prefers-reduced-motion:no-preference){a.record:hover .vinyl{transform:translateX(10%) rotate(60deg)}}
+.wave{display:flex;align-items:center;gap:3px;height:34px}
+.wave i{flex:1;max-width:5px;border-radius:3px;background:currentColor;height:var(--h)}
+.record .wave{color:var(--choc);opacity:.75;margin-top:10px}
+.np{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.player{background:var(--choc);color:var(--butter);border-radius:34px;padding:16px 24px 24px;box-shadow:7px 7px 0 rgba(75,42,30,.28);position:relative}
+.status{display:flex;justify-content:space-between;align-items:center;font:600 13px Fraunces,serif;letter-spacing:.06em;padding:2px 4px 16px;opacity:.9}
+.batt{display:inline-flex;align-items:center;gap:6px}
+.batt b{width:24px;height:12px;border:1.5px solid currentColor;border-radius:3px;position:relative;display:inline-block}
+.batt b::before{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1px}
+.batt b::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:currentColor;border-radius:1px}
+.player .disc{width:74%;margin:0 0 22px}
+.player .sleeve{box-shadow:none;border-color:#2E1A12}
+.player .vinyl{border-color:rgba(255,246,213,.45);box-shadow:0 0 0 1px rgba(255,246,213,.12)}
+.player.on .vinyl{transform:translateX(16%)}
+@media(prefers-reduced-motion:no-preference){.player.on .vinyl{animation:spin 3.2s linear infinite}@keyframes spin{from{transform:translateX(16%) rotate(0)}to{transform:translateX(16%) rotate(360deg)}}}
+.player .p-title{font:600 30px/1.05 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;margin:0}
+.player .p-artist{font:600 24px Caveat,cursive;color:var(--lav)}
+.bar{margin:16px 0 4px;height:4px;border-radius:4px;background:rgba(255,246,213,.25);position:relative}
+.bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,4%);background:var(--orange);border-radius:4px;transition:width 30s linear}
+.bar::after{content:"";position:absolute;left:var(--p,4%);top:50%;width:12px;height:12px;border-radius:50%;background:var(--butter);transform:translate(-50%,-50%);transition:left 30s linear}
+.player.on .bar{--p:96%}
+.times{display:flex;justify-content:space-between;font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.controls svg{width:24px;height:24px;opacity:.85}
+.bigplay{width:70px;height:70px;border-radius:50%;border:1.5px solid #1E110B;background:var(--orange);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 6px rgba(243,139,85,.2);color:var(--choc)}
+.bigplay .tri{width:0;height:0;border-left:22px solid var(--choc);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.bigplay.off{background:rgba(255,246,213,.15);box-shadow:none;cursor:default}
+.player .wave{color:var(--lav);margin-top:18px;height:40px;justify-content:center}
+@media(prefers-reduced-motion:no-preference){.player.on .wave i{animation:bob 1.1s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes bob{to{height:calc(var(--h) * .35)}}}
+.embed{margin-top:20px}
+.embed iframe{display:block;width:100%;border:1.5px solid var(--choc);border-radius:16px;box-shadow:4px 4px 0 var(--shadow);background:var(--cream)}
+.embed iframe.yt{aspect-ratio:16/9;height:auto}
+@media(max-width:860px){.np{grid-template-columns:1fr}.player{max-width:440px;margin:0 auto;width:100%}}
+.tilt-l{transform:rotate(-1deg)}.tilt-r{transform:rotate(.9deg)}
+@media(prefers-reduced-motion:no-preference){.grid>a{transition:transform .2s}.grid>a:hover{transform:translateY(-3px) rotate(0)}}
+/* photos */
+.polaroid{display:block;background:var(--cream);padding:14px 14px 60px;border:1.5px solid var(--choc);box-shadow:5px 5px 0 var(--shadow);transform:rotate(-1.4deg);position:relative;color:var(--choc)}
+.polaroid .pic{aspect-ratio:4/3;background:var(--peri);overflow:hidden}
+.polaroid .hand{position:absolute;left:18px;right:18px;bottom:12px;font-size:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potd{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.potd .polaroid{flex:0 1 340px}
+.potd>div:last-child{flex:1 1 280px}
+.frame .pic{position:relative}
+.more{position:absolute;right:8px;top:8px;padding:2px 10px;border-radius:999px;background:var(--cream);border:1.5px solid var(--choc);color:var(--choc);font:700 13px Fraunces,serif}
+.polaroid.stack{isolation:isolate}
+.polaroid.stack::before,.polaroid.stack::after{content:"";position:absolute;inset:0;background:var(--cream);border:1.5px solid var(--choc);z-index:-1}
+.polaroid.stack::before{transform:rotate(5deg) translate(10px,4px)}.polaroid.stack::after{transform:rotate(-4deg) translate(-8px,6px)}
+.gallery{margin-top:10px}
+.gtrack{position:relative;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 6px 26px;scrollbar-width:none;outline-offset:6px}
+.gtrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 auto;margin:0;scroll-snap-align:center;background:var(--cream);border:1.5px solid var(--choc);box-shadow:5px 5px 0 var(--shadow);padding:12px 12px 6px;transform:rotate(-1deg)}
+.slide.r{transform:rotate(1deg)}
+.slide img{height:min(64vh,540px);width:auto;max-width:min(82vw,900px);object-fit:cover;display:block}
+.slide figcaption{font-size:24px;padding:8px 2px 2px;min-height:36px;max-width:min(82vw,900px)}
+.gnav{display:flex;align-items:center;justify-content:center;gap:18px}
+.gbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--choc);background:var(--cream);color:var(--choc);font:600 20px Fraunces,serif;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.gbtn:disabled{opacity:.35;cursor:default}
+.gcount{font-size:24px;min-width:64px;text-align:center}
+@media(max-width:600px){.polaroid.stack::before{transform:rotate(2.5deg) translate(3px,3px)}.polaroid.stack::after{transform:rotate(-2deg) translate(-3px,4px)}.slide{transform:none}.slide img{height:auto;max-height:62vh;width:calc(100vw - 72px);max-width:none}}
+.film{background:#2E1A12;border-radius:8px;padding:12px 14px;margin-top:22px;border:1.5px solid var(--choc)}
+.holes{height:10px;background:repeating-linear-gradient(90deg,#FFF6D5 0 14px,transparent 14px 28px);opacity:.9;border-radius:2px;margin:2px 0 12px}
+.holes.b{margin:12px 0 2px}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.frame .pic{aspect-ratio:1;background:#5A3A2C;overflow:hidden}
+.frame .meta{display:flex;justify-content:space-between;padding:7px 2px 0;font-size:12px;letter-spacing:.08em;color:#F9D98B}
+.frame .hand{color:#FFF6D5;font-size:20px;padding:0 2px 4px;line-height:1.2}
+/* detail bits */
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:10px 0;font-size:15px;color:var(--soft)}
+.bigcard{display:flex;flex-wrap:wrap;background:var(--cream);padding:18px;border:1.5px solid var(--choc);border-radius:8px;box-shadow:6px 6px 0 var(--shadow);transform:rotate(-.5deg)}
+.bigcard .front{flex:1 1 360px;aspect-ratio:4/3;position:relative;background:var(--peri);overflow:hidden;border-radius:3px}
+.bigcard .backside{flex:1 1 360px;padding:18px 6px 6px 26px;display:flex;flex-direction:column;gap:16px}
+.bigcard .stamp{position:static}.bigcard .stamp div{width:98px;height:112px;font-size:44px}
+.postmark{width:118px;height:118px;border:2px solid var(--choc);border-radius:50%;transform:rotate(-12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.postmark b{font:700 10px Fraunces,serif;letter-spacing:.16em;text-transform:uppercase}
+.postmark span{font:600 22px/1.1 Fraunces,serif}
+.note{margin:0;font:600 28px/1.25 Caveat,cursive}
+.lines div{border-bottom:1.5px solid rgba(75,42,30,.35);padding:4px 0;font:600 24px Caveat,cursive}
+.lines b{font:700 11px Fraunces,serif;letter-spacing:.12em;text-transform:uppercase;margin-right:10px}
+.box{background:var(--cream);border:1.5px solid var(--choc);border-radius:20px;padding:22px;box-shadow:4px 4px 0 var(--shadow)}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding:5px 0}
+.cols{display:flex;flex-wrap:wrap;gap:40px;padding-top:48px;align-items:flex-start}
+.cols>*{flex:1 1 300px}.cols>.wide{flex:2 1 440px}
+.prose p{margin:0 0 14px;font-size:18px;line-height:1.75;white-space:pre-line}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;background:var(--cream);border:1.5px solid var(--choc);border-radius:16px;overflow:hidden;margin:32px 0}
+.strip div{background:var(--cream);padding:14px 18px;box-shadow:0 0 0 .75px var(--choc)}
+.strip small{display:block;margin-bottom:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:24px}
+.two .pic{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--peri);border:1.5px solid var(--choc)}
+.bigticket{flex-wrap:wrap;box-shadow:6px 6px 0 var(--shadow)}
+.bigticket .main{flex:3 1 420px;padding:30px;display:flex;flex-wrap:wrap;gap:28px}
+.bigticket .stub{flex:1 1 200px;padding:30px 20px;gap:8px}.bigticket .score{font-size:72px}
+.poster{flex:0 0 150px;aspect-ratio:2/3;background:var(--peri2);border:1.5px solid var(--choc);border-radius:6px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.facts small{display:block}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1.5px solid var(--choc)}
+.pager a{padding:10px 0}
+blockquote.quote{margin:0;padding:44px 32px;background:var(--lav);border:1.5px solid var(--choc);border-radius:24px;text-align:center;box-shadow:5px 5px 0 var(--shadow)}
+/* footer */
+footer.bottom .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 40px;align-items:flex-start}
+footer.bottom nav{display:grid;grid-template-columns:repeat(2,auto);gap:4px 36px}
+footer.bottom nav a{padding:6px 0;font-size:13px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+footer.bottom .follow p{margin:8px 0 0;font-size:16px;line-height:1.45}footer.bottom .follow .socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer.bottom .follow .soon{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px;border:1.5px solid var(--choc);border-radius:999px;background:var(--butter);font-size:14px}
+footer.bottom small{display:block;max-width:420px;font-size:14px;line-height:1.55}
+@media(max-width:820px){.hero{grid-template-columns:1fr;grid-template-areas:"text" "scene" "btns";row-gap:8px}.hero .lead{margin-bottom:6px}.scene-wrap{margin:0 -6px}}
+@media(max-width:600px){nav.menu{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 18px;scrollbar-width:none;margin-bottom:-4px}nav.menu::-webkit-scrollbar{display:none}nav.menu a{flex:none}.mcard{padding:18px 10px 16px}.mcard svg{width:72px;height:72px}.bigcard,.polaroid,.tilt-l,.tilt-r{transform:none}.bigcard .backside{padding:18px 4px 4px}.feature .cover{flex-basis:140px}.ribbon .track{font-size:17px}}
+
+/* ---------- dark mode: the same café at night ---------- */
+@media (prefers-color-scheme: dark){
+:root{--butter:#1C130D;--cream:#2A1C14;--grid:rgba(255,240,210,.055);--choc:#F2E4C8;--soft:#C9B49A;--lav:#463858;--peri:#2E3A64;--peri2:#253056;--orange:#9A4A26;--shadow:#0B0604;--wine:#55242C;--sage:#3D4C39;--sage2:#5E7655;--mint:#26352B;--blush:#5B3B3A;--mustard:#C99632;--coral:#A9533F;--a-coffee:#4D3E1F;--a-watched:#2E3A64}
+.b-wine{color:#F2E4C8}.arch{--choc:#F2E4C8}
+.b-choc{background:#120B07;color:#F2E4C8}
+.b-orange{background:#7E3C1E}
+.player{background:#120B07;color:#F2E4C8;border:1.5px solid rgba(242,228,200,.35);--lav:#DCCBF2}
+.player .vinyl{border-color:rgba(242,228,200,.5)}
+.bigplay{background:#F38B55;color:#4B2A1E}.bigplay .tri{border-left-color:#4B2A1E}
+/* keepsakes stay paper-coloured, like real postcards, tickets and prints on a dark table */
+.postcard,.bigcard,.polaroid,.slide,.ticket,.sleeve,.cover,.stamp{--choc:#4B2A1E;--cream:#FFFBEF;--soft:#6E4A3B;--orange:#F38B55;--peri:#A4B2E8;--peri2:#8E9EDF;--lav:#DCCBF2;--wine:#7C3A45;--sage:#A9BE9C;--mint:#D8EAD6;--blush:#F4D3CC;--mustard:#E8B54A;color:#4B2A1E}
+.postcard,.bigcard,.polaroid,.slide{box-shadow:5px 5px 0 #0B0604}
+.ticket{box-shadow:4px 4px 0 #0B0604}
+.frame .hand,.frame .meta{--choc:#F2E4C8}
+.film{border-color:rgba(242,228,200,.3)}
+.btn{background:#F2E4C8;color:#1C130D;border-color:#F2E4C8}
+.btn.soft{background:var(--lav);color:#F2E4C8;border-color:rgba(242,228,200,.6)}
+.chip.on{background:#F2E4C8;color:#1C130D}
+.mcard,.record,.bookcard,.box,.feature,.daycard,.next,.empty,blockquote.quote{border-color:rgba(242,228,200,.75)}
+.next{background:rgba(42,28,20,.6)}
+.ribbon{border-color:rgba(242,228,200,.6)}
+header.top{border-bottom-color:rgba(242,228,200,.35)}
+.strip,.strip div{border-color:rgba(242,228,200,.6)}
+.strip div{box-shadow:0 0 0 .75px rgba(242,228,200,.6)}
+img{filter:brightness(.94)}
+.scene{opacity:.92}
+}
+</style>
+<script src="/envelope.js" defer></script>
+<!-- View counts (GoatCounter): privacy-friendly, no cookies, no personal data -->
+<script>window.goatcounter = {no_onload: true};</script>
+<script data-goatcounter="https://postcardfrommai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="d-cup" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="60" cy="95" rx="42" ry="9.5"/><path d="M36 93.5c6 3 40 3 48 0"/>
+<path d="M30 52c0 24 9 39 29 39s29-15 29-39"/><ellipse cx="59" cy="52" rx="29" ry="6.5"/>
+<path d="M53 51.5c-1.5-3.5 3.5-5 5.5-1.5c2-3.5 7-2 5.5 1.5c-1 2.5-5.5 4.5-5.5 4.5s-4.5-2-5.5-4.5z"/>
+<path d="M87.5 60c12-3 17 9 7 16c-3 2-6 3-9.5 3.5"/>
+<path d="M47 40c-6-5 5-9-.5-16s4-10 1-14M60 38c-6-6 6-10 0-18M73 40c-6-5 5-9-.5-15"/>
+<path d="M40 70c2 6 5 10 9 12" stroke-width="1.6"/></g></symbol>
+
+<symbol id="d-book" viewBox="0 0 140 110"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 26C56 17 32 17 14 22v62c18-5 42-5 56 4z"/><path d="M70 26c14-9 38-9 56-4v62c-18-5-42-5-56 4"/>
+<path d="M14 84v6c18-5 42-4 56 5c14-9 38-10 56-5v-6"/>
+<path d="M24 36c12-3 26-3 38 1M24 46c12-3 26-3 38 1M24 56c12-3 26-3 38 1M24 66c8-2 18-2 26 0M78 37c12-4 26-4 38-1M78 47c12-4 26-4 38-1M78 57c12-4 26-4 38-1M78 67c8-2 18-2 24-1" stroke-width="1.6"/>
+<path d="M98 22v20l5-4 5 4V23"/></g></symbol>
+
+<symbol id="d-books" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="16" y="84" width="88" height="17" rx="3"/><path d="M26 84v17M94 84v17" stroke-width="1.6"/>
+<path d="M24 67l70-5 1.4 17-70 5z"/><path d="M33 66.5l1.3 17M84 63l1.3 17" stroke-width="1.6"/>
+<path d="M20 49l64 4-1 17-64-4z"/><path d="M30 49.5l-1 17M72 52.5l-1 17" stroke-width="1.6"/>
+<path d="M44 49l2-14c2-8 14-10 16-2" stroke-width="1.8"/><path d="M62 33c4-6 13-4 13 3" stroke-width="1.8"/></g></symbol>
+
+<symbol id="d-ticket" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-10 60 60)">
+<path d="M12 38h96v14a8 8 0 0 0 0 16v14H12V68a8 8 0 0 0 0-16z"/>
+<path d="M84 40v40" stroke-dasharray="3 5"/>
+<path d="M24 50h44M24 60h32M24 70h40" stroke-width="1.6"/>
+<path d="M96 52l2 5 5 .5-4 3.5 1.3 5-4.3-2.8-4.3 2.8 1.3-5-4-3.5 5-.5z" stroke-width="1.6"/></g></symbol>
+
+<symbol id="d-camera" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="40" width="92" height="56" rx="11"/><path d="M40 40l6-11h28l6 11"/>
+<circle cx="60" cy="68" r="19"/><circle cx="60" cy="68" r="10.5"/><path d="M53 63a9 9 0 0 1 6-4" stroke-width="1.8"/>
+<rect x="85" y="47" width="12" height="7" rx="2"/><path d="M22 54h10M14 82h12M94 82h12" stroke-width="1.6"/></g></symbol>
+
+<symbol id="d-notebook" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 22h66a4 4 0 0 1 4 4v76a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4z"/>
+<path d="M34 16v12M48 16v12M62 16v12M76 16v12"/>
+<path d="M32 44h46M32 54h52M32 64h40M32 74h48M32 84h30" stroke-width="1.6"/>
+<circle cx="80" cy="84" r="6"/><path d="M80 73v3M80 92v3M69 84h3M88 84h3M72.5 76.5l2 2M85.5 89.5l2 2M87.5 76.5l-2 2M74.5 89.5l-2 2" stroke-width="1.4"/></g></symbol>
+
+<symbol id="d-cassette" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 60 60)">
+<rect x="12" y="28" width="96" height="64" rx="8"/><rect x="22" y="36" width="76" height="30" rx="4"/>
+<circle cx="42" cy="51" r="8"/><circle cx="78" cy="51" r="8"/><path d="M50 51h20" stroke-width="1.6"/>
+<path d="M28 92l8-14h48l8 14"/><circle cx="46" cy="85" r="2"/><circle cx="74" cy="85" r="2"/>
+<path d="M26 42h22" stroke-width="1.4"/></g>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M96 14v16a5 5 0 1 1-3-4.5M96 14l10 3"/></g></symbol>
+<symbol id="e-coffee" viewBox="0 0 120 120">
+<path d="M14 52L60 20 106 52Z" fill="#CDB48C" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="52" width="92" height="56" rx="4" fill="#D9C4A0" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-6 60 44)"><rect x="28" y="22" width="64" height="44" rx="2" fill="#FFFEF8" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="27" width="11" height="13" fill="#F38B55" stroke="#4B2A1E" stroke-width="1.4"/>
+<path d="M40 40h18c0 8-4 12-9 12s-9-4-9-12z" fill="#FFFEF8" stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round"/><path d="M58 43c4-1 5 4 1 6" fill="none" stroke="#4B2A1E" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M45 35c-2-2 2-3 0-6M51 35c-2-2 2-3 0-6" fill="none" stroke="#4B2A1E" stroke-width="1.4" stroke-linecap="round"/><path d="M64 50h18M64 56h12" stroke="#4B2A1E" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></g>
+<path d="M14 52L60 84 106 52V104a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#EADBBE" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 108L52 80M106 108L68 80" fill="none" stroke="#4B2A1E" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<path d="M24 64l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM94 96l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM86 62l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-1-1.5 1 .4-1.8-1.4-1.2 1.8-.2z" fill="#6B4A3A"/>
+<circle cx="60" cy="84" r="6.5" fill="#8C2222" stroke="#4E0E0E" stroke-width="1.6"/><path d="M57.5 86c1.5-2.5 3-4 5-5.5" stroke="#C4544D" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</symbol><symbol id="e-books" viewBox="0 0 120 120">
+<path d="M14 52L60 20 106 52Z" fill="#CDB48C" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="52" width="92" height="56" rx="4" fill="#D9C4A0" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(5 60 44)"><rect x="34" y="12" width="42" height="62" rx="3" fill="#7E9CAA" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 12v62" stroke="#4B2A1E" stroke-width="1.6"/><rect x="45" y="24" width="24" height="10" rx="1.5" fill="#FFFEF8" stroke="#4B2A1E" stroke-width="1.4"/>
+<path d="M66 12v16l4-3 4 3V12" fill="#F38B55" stroke="#4B2A1E" stroke-width="1.6" stroke-linejoin="round"/></g>
+<g transform="rotate(-8 50 50)"><rect x="26" y="26" width="30" height="48" rx="3" fill="#E3B54A" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 26v48" stroke="#4B2A1E" stroke-width="1.4"/></g>
+<path d="M14 52L60 84 106 52V104a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#EADBBE" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 108L52 80M106 108L68 80" fill="none" stroke="#4B2A1E" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<path d="M24 64l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM94 96l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM86 62l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-1-1.5 1 .4-1.8-1.4-1.2 1.8-.2z" fill="#6B4A3A"/>
+<circle cx="60" cy="84" r="6.5" fill="#8C2222" stroke="#4E0E0E" stroke-width="1.6"/><path d="M57.5 86c1.5-2.5 3-4 5-5.5" stroke="#C4544D" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</symbol><symbol id="e-watched" viewBox="0 0 120 120">
+<path d="M14 52L60 20 106 52Z" fill="#CDB48C" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="52" width="92" height="56" rx="4" fill="#D9C4A0" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-9 60 44)"><path d="M22 28h76v10a6 6 0 0 0 0 12v10H22V50a6 6 0 0 0 0-12z" fill="#A4B2E8" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 30v28" stroke="#4B2A1E" stroke-width="1.6" stroke-dasharray="2.5 3.5"/>
+<path d="M30 38h36M30 45h26M30 52h32" stroke="#4B2A1E" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M89 39l1.4 3.2 3.4.3-2.6 2.2.8 3.3-3-1.8-3 1.8.8-3.3-2.6-2.2 3.4-.3z" fill="#FFFEF8" stroke="#4B2A1E" stroke-width="1.2" stroke-linejoin="round"/></g>
+<path d="M14 52L60 84 106 52V104a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#EADBBE" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 108L52 80M106 108L68 80" fill="none" stroke="#4B2A1E" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<path d="M24 64l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM94 96l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM86 62l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-1-1.5 1 .4-1.8-1.4-1.2 1.8-.2z" fill="#6B4A3A"/>
+<circle cx="60" cy="84" r="6.5" fill="#8C2222" stroke="#4E0E0E" stroke-width="1.6"/><path d="M57.5 86c1.5-2.5 3-4 5-5.5" stroke="#C4544D" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</symbol><symbol id="e-music" viewBox="0 0 120 120">
+<path d="M14 52L60 20 106 52Z" fill="#CDB48C" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="52" width="92" height="56" rx="4" fill="#D9C4A0" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="60" cy="50" r="30" fill="#231511" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="50" r="23" fill="none" stroke="#5B4035" stroke-width="1"/><circle cx="60" cy="50" r="17" fill="none" stroke="#5B4035" stroke-width="1"/>
+<path d="M42 36a24 24 0 0 1 16-9" fill="none" stroke="#7A6156" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="50" r="9" fill="#F38B55" stroke="#4B2A1E" stroke-width="1.4"/><circle cx="60" cy="50" r="1.8" fill="#FFFEF8"/>
+<circle cx="60" cy="50" r="31.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><path d="M92 14v14a4 4 0 1 1-2.4-3.7V14l8 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 52L60 84 106 52V104a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#EADBBE" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 108L52 80M106 108L68 80" fill="none" stroke="#4B2A1E" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<path d="M24 64l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM94 96l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM86 62l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-1-1.5 1 .4-1.8-1.4-1.2 1.8-.2z" fill="#6B4A3A"/>
+<circle cx="60" cy="84" r="6.5" fill="#8C2222" stroke="#4E0E0E" stroke-width="1.6"/><path d="M57.5 86c1.5-2.5 3-4 5-5.5" stroke="#C4544D" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</symbol><symbol id="e-photos" viewBox="0 0 120 120">
+<path d="M14 52L60 20 106 52Z" fill="#CDB48C" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="52" width="92" height="56" rx="4" fill="#D9C4A0" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(6 60 44)"><rect x="36" y="14" width="48" height="58" rx="2" fill="#FFFEF8" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="41" y="19" width="38" height="36" fill="#9DC5D9" stroke="#4B2A1E" stroke-width="1.4"/><circle cx="70" cy="28" r="5" fill="#F7E3A3"/>
+<path d="M41 50l11-10 8 7 6-5 13 10v3H41z" fill="#7F9E73" stroke="#4B2A1E" stroke-width="1.3" stroke-linejoin="round"/><path d="M45 63h22" stroke="#4B2A1E" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></g>
+<path d="M14 52L60 84 106 52V104a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="#EADBBE" stroke="#4B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 108L52 80M106 108L68 80" fill="none" stroke="#4B2A1E" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+<path d="M24 64l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM94 96l1 2.4 2.6.3-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.3zM86 62l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-1-1.5 1 .4-1.8-1.4-1.2 1.8-.2z" fill="#6B4A3A"/>
+<circle cx="60" cy="84" r="6.5" fill="#8C2222" stroke="#4E0E0E" stroke-width="1.6"/><path d="M57.5 86c1.5-2.5 3-4 5-5.5" stroke="#C4544D" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="d-vinyl" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="26" width="62" height="70" rx="4"/><path d="M18 86h30M18 78h20" stroke-width="1.6"/>
+<circle cx="74" cy="60" r="36"/><circle cx="74" cy="60" r="27" stroke-width="1.3"/><circle cx="74" cy="60" r="19" stroke-width="1.3"/><circle cx="74" cy="60" r="10"/><circle cx="74" cy="60" r="2"/>
+<path d="M96 14v14a5 5 0 1 1-3-4.5M96 14l10 3" stroke-width="2"/></g></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.5 4.7-3.4M14 8.4C15 7.6 16.3 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="d-sprig" viewBox="0 0 80 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 156C30 120 38 80 60 8"/>
+<path d="M30 124c-14-2-22-14-22-14c13-5 22 4 22 14zM30 124c-14-2-22-14-22-14"/>
+<path d="M34 104c12-6 26-2 30 2c-10 8-24 6-30-2z"/>
+<path d="M38 86c-12-4-18-16-18-16c12-2 20 6 18 16z"/>
+<path d="M44 66c10-8 24-8 28-4c-8 10-22 10-28 4z"/>
+<path d="M48 48c-10-6-14-18-14-18c11 0 18 8 14 18z"/>
+<path d="M54 30c6-8 18-12 22-8c-4 10-16 12-22 8z"/>
+<path d="M18 116l12 8M68 104l-34 0M22 76l16 10M70 63l-26 3M38 34l10 14M74 23l-20 7" stroke-width="1.2"/></g></symbol>
+
+<symbol id="d-croissant" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 78c4-24 32-38 46-38s42 14 46 38c-12-5-24-3-32 4c-4-8-24-8-28 0c-8-7-20-9-32-4z"/>
+<path d="M38 48c4 10 6 20 8 32M60 40v38M82 48c-4 10-6 20-8 32M22 64c6 2 12 6 16 12M98 64c-6 2-12 6-16 12" stroke-width="1.6"/></g></symbol>
+
+<symbol id="d-popcorn" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 50l9 56h38l9-56z"/><path d="M47 50l4 56M60 50v56M73 50l-4 56" stroke-width="1.6"/>
+<path d="M30 50c-7-9 3-19 11-13c1-10 15-12 19-3c4-9 18-8 18 2c9-4 15 7 10 14"/>
+<path d="M44 36c2-7 9-8 12-3M66 30c4-5 11-3 11 3" stroke-width="1.6"/></g></symbol>
+
+<symbol id="d-polaroid" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-7 60 60)">
+<rect x="24" y="16" width="72" height="88" rx="3"/><rect x="31" y="23" width="58" height="58"/>
+<circle cx="72" cy="38" r="7"/><path d="M31 72l16-16 12 12 9-8 21 18" /><path d="M36 92c8-3 14 3 22 0s14 2 20-1" stroke-width="1.6"/></g></symbol>
+
+<symbol id="d-swirl" viewBox="0 0 60 60"><path d="M30 30c0-3 4-3 4 0c0 5-8 6-9 0c-1-8 12-10 14-1c2 11-14 15-19 4c-5-13 12-21 22-12c10 10 2 27-12 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+
+<symbol id="d-sparkle" viewBox="0 0 40 40"><path d="M20 3c1.5 11 5 15.5 17 17c-12 1.5-15.5 6-17 17c-1.5-11-5-15.5-17-17c12-1.5 15.5-6 17-17z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+
+<symbol id="d-arrow" viewBox="0 0 80 40"><path d="M4 8c18 22 40 26 66 20M62 20l9 8-11 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+
+<symbol id="f-daisy" viewBox="0 0 60 60"><g stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round"><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(45 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(90 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(135 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(225 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(270 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="8" fill="#E8B54A"/></g><path d="M27 28.5h.01M32 27h.01M30.5 32h.01" stroke="#4B2A1E" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="f-blossom" viewBox="0 0 60 60"><g stroke="#4B2A1E" stroke-width="1.8"><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(0 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(72 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(144 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(216 30 30)"/><circle cx="30" cy="17" r="11" fill="#E27D68" transform="rotate(288 30 30)"/><circle cx="30" cy="30" r="7.5" fill="#E8B54A"/></g></symbol>
+<symbol id="f-tulip" viewBox="0 0 60 130"><g stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 128C30 100 31 78 30 52" fill="none" stroke="#7F9A73" stroke-width="3"/>
+<path d="M30 112C14 104 9 86 12 70c11 8 18 22 18 42z" fill="#A9BE9C"/><path d="M30 96c13-7 18-21 16-34-10 7-15 18-16 34z" fill="#A9BE9C"/>
+<path d="M15 26c-1 17 5 29 15 29s16-12 15-29l-7 7-8-13-8 13z" fill="#7C3A45"/><path d="M30 20c-4 9-4 22 0 35" fill="none" stroke-width="1.4"/></g></symbol>
+<symbol id="f-leaf" viewBox="0 0 60 130"><g stroke="#4B2A1E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M32 128C28 96 30 50 40 6" fill="none" stroke="#7F9A73" stroke-width="3"/>
+<path d="M30 100c-14-2-22-12-24-24 12 1 21 10 24 24zM31 72c12-4 19-14 20-26-11 3-18 12-20 26zM33 48c-12-3-18-12-19-23 11 2 17 10 19 23zM37 26c9-5 13-13 13-22-9 4-13 11-13 22z" fill="#A9BE9C"/></g></symbol>
+<symbol id="f-vase" viewBox="0 0 120 170"><g stroke="#4B2A1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 98C58 80 50 68 36 62M60 98c2-18 12-30 26-40M60 98c0-22 0-38 0-52" fill="none" stroke="#7F9A73" stroke-width="3"/>
+<path d="M50 90c-13-2-20-11-21-23 12 2 19 10 21 23zM70 86c11-5 16-14 16-25-10 4-15 12-16 25z" fill="#A9BE9C"/>
+<g transform="translate(15.4 24.4) scale(.62)"><path d="M15 26c-1 17 5 29 15 29s16-12 15-29l-7 7-8-13-8 13z" fill="#7C3A45" stroke-width="3.2"/></g>
+<g transform="translate(69.4 20.4) scale(.62)"><path d="M15 26c-1 17 5 29 15 29s16-12 15-29l-7 7-8-13-8 13z" fill="#E27D68" stroke-width="3.2"/></g>
+<g transform="translate(41.4 11.4) scale(.62)"><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(45 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(90 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(135 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(225 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(270 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="3" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="8" fill="#E8B54A" stroke-width="3"/></g>
+<path d="M40 98h40c2 8 10 14 12 30 2 18-10 38-32 38S26 146 28 128c2-16 10-22 12-30z" fill="#F4D3CC"/>
+<path d="M36 98h48" stroke-width="2.4"/>
+<g fill="#7C3A45" stroke="none"><circle cx="46" cy="118" r="4"/><circle cx="64" cy="112" r="4"/><circle cx="78" cy="126" r="4"/><circle cx="54" cy="136" r="4"/><circle cx="72" cy="148" r="4"/><circle cx="42" cy="146" r="3.4"/><circle cx="84" cy="144" r="3"/></g></g></symbol>
+<ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(45 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(90 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(135 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(225 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(270 30 30)"/><ellipse cx="30" cy="15" rx="6.6" ry="13" fill="#FFFEF8" stroke-width="4" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="8" fill="#E8B54A" stroke-width="4"/></g>
+<path d="M40 98h40c2 8 10 14 12 30 2 18-10 38-32 38S26 146 28 128c2-16 10-22 12-30z" fill="#F4D3CC"/>
+<path d="M36 98h48" stroke-width="2.4"/>
+<g fill="#7C3A45" stroke="none"><circle cx="46" cy="118" r="4"/><circle cx="64" cy="112" r="4"/><circle cx="78" cy="126" r="4"/><circle cx="54" cy="136" r="4"/><circle cx="72" cy="148" r="4"/><circle cx="42" cy="146" r="3.4"/><circle cx="84" cy="144" r="3"/></g></g></symbol>
+<symbol id="d-scene" viewBox="0 0 560 470"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 120C150 96 410 96 542 120"/>
+<path d="M18 120c-6 40-10 90-12 150M542 120c6 40 10 90 12 150" stroke-width="1.5"/>
+<path d="M120 112c-8 60-16 140-22 230M222 107c-3 70-5 150-6 240M330 107c3 70 6 150 8 240M436 112c8 60 16 140 22 230" stroke-width="1.5"/>
+<path d="M60 200c8 0 14 2 18 6M480 300c10 0 18 3 22 8M250 420c10-2 18 0 24 4" stroke-width="1.3"/>
+</g>
+<g fill="var(--scene-bg,#FFF6D5)" stroke="none">
+<rect x="63" y="283" width="206" height="140" rx="8"/>
+<ellipse cx="383" cy="226" rx="50" ry="42"/><ellipse cx="385" cy="270" rx="68" ry="16"/>
+<rect x="160" y="184" width="100" height="48" transform="rotate(-10 210 208)"/>
+<rect x="453" y="15" width="81" height="98" transform="rotate(-7 494 64)"/>
+<path d="M26 134c0-20 6-30 22-30s22 10 22 30z"/>
+</g>
+<g fill="var(--scene-bg,#FFF6D5)" stroke="currentColor" stroke-width="2.4"><ellipse cx="410" cy="350" rx="92" ry="34"/><ellipse cx="410" cy="346" rx="66" ry="22" stroke-width="1.5" fill="none"/></g>
+<use href="#d-book" x="40" y="250" width="250" height="196"/>
+<use href="#d-cup" x="290" y="120" width="190" height="190"/>
+<use href="#d-croissant" x="352" y="282" width="118" height="118"/>
+<use href="#d-polaroid" x="430" y="0" width="128" height="128"/>
+<use href="#d-ticket" x="150" y="148" width="120" height="120"/>
+<use href="#f-vase" x="-14" y="-52" width="124" height="176"/>
+<use href="#f-daisy" x="460" y="372" width="40" height="40"/>
+<g font-family="Caveat, cursive" font-size="26" fill="currentColor" stroke="var(--scene-bg,#FFF6D5)" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
+<text x="96" y="452">a good book</text>
+<text x="468" y="256" font-size="24" transform="rotate(-6 468 256)"><tspan>iced latte,</tspan><tspan x="476" dy="25">always</tspan></text>
+<text x="128" y="150" transform="rotate(-8 128 150)">kept the ticket</text>
+<text x="292" y="36" transform="rotate(-4 292 36)">today’s sky →</text>
+</g>
+</symbol>
+</defs>
+</svg>
+<header class="top"><div class="in">
+<a class="logo" href="#home"><svg class="doodle" aria-hidden="true"><use href="#d-cup"/></svg>Postcard from Mai</a>
+<nav class="menu" aria-label="Sections">
+<a href="#books">Books</a><a href="#coffee">Coffee</a><a href="#watched">Watched</a><a href="#music">Music</a><a href="#photos">Photos</a><a href="#about">About</a>
+</nav>
+</div></header>
+<main id="view" aria-live="polite"><p class="muted" style="padding:96px 18px;text-align:center">Opening the notebook…</p></main>
+<footer class="bottom band b-orange scallop-t"><div class="in">
+<div style="max-width:440px">
+<a class="logo" href="#home" style="font-size:32px"><svg class="doodle" aria-hidden="true"><use href="#d-cup"/></svg>Postcard from Mai</a>
+<p class="hand" style="font-size:26px;margin:10px 0 14px">a postcard a day keeps the burnout away</p>
+<small>A public little notebook. All words and photos © Mai. Please ask before using them.</small>
+</div>
+<div class="follow"><div class="label">Follow along</div><p>New postcards every weekend,<br><b>Friday &amp; Saturday</b>.</p><div class="socials"><a class="soon ig" href="https://www.instagram.com/postcardfrommai/" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@postcardfrommai</a><a class="soon" href="https://www.tiktok.com/@postcardfrommai" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TikTok</a></div></div>
+<nav aria-label="Footer"><a href="#books">Books</a><a href="#coffee">Coffee</a><a href="#watched">Watched</a><a href="#music">Music</a><a href="#photos">Photos</a><a href="#about">About</a></nav>
+<div style="display:flex;align-items:flex-end;gap:4px"><svg class="doodle" aria-hidden="true" style="width:120px;height:120px"><use href="#d-croissant"/></svg><svg aria-hidden="true" style="width:46px;height:46px"><use href="#f-daisy"/></svg><svg aria-hidden="true" style="width:34px;height:34px;margin-bottom:30px"><use href="#f-blossom"/></svg></div>
+</div></footer>
+<script>
+{
+const view = document.getElementById('view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src = p => (typeof p === 'string' && /^(media|photos)\/[A-Za-z0-9._-]+$/.test(p)) ? p : '';
+let WIDTHS = {}, THUMBS = {};
+const vfile = (p, n, ext) => p.replace(/\.[a-z]+$/i, '-' + n + '.' + ext);
+const setOf = (p, webp) => { const w = WIDTHS[p] || {}, ext = p.split('.').pop(); let last = 0; return (webp ? [[720, 720], [1080, 1080], [1440, 1440], [2400, 2400]] : [[480, 720], [960, 1440], [0, 2400]]).map(([n, d]) => { const f = webp ? vfile(p, n, 'webp') : (n ? vfile(p, n, ext) : p); return [f, w[f] || d, !webp || f in w]; }).filter(x => x[2] && x[1] > last && (last = x[1])).map(x => `${x[0]} ${x[1]}w`).join(', '); };
+const sizesOf = p => setOf(p, false);
+const thumb = p => { const t = THUMBS[p]; return typeof t === 'string' && /^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(t) ? ` style="background:#E9DCC8 url(${t}) center/cover"` : ''; };
+const pic = (p, alt, sizes = '(max-width: 600px) 94vw, 640px', eager = false) => { const s = src(p); if (!s) return ''; const webp = setOf(s, true); return `<picture>${webp ? `<source type="image/webp" srcset="${webp}" sizes="${sizes}">` : ''}<img src="${vfile(s, 960, s.split('.').pop())}" srcset="${setOf(s, false)}" sizes="${sizes}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${thumb(s)}></picture>`; };
+const dd = (id, cls = '', style = '') => `<svg class="doodle ${cls}" style="${style}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const day = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
+const full = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); };
+const wk = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {weekday:'long'}); };
+const clamp = (n, max) => Math.max(0, Math.min(max, Math.round(Number(n) || 0)));
+const stars = n => { n = clamp(n, 5); return `<span class="stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`; };
+const dots = n => { n = clamp(n, 5); return `<span class="stars" aria-label="${n} out of 5">${'●'.repeat(n)}<span class="off">${'●'.repeat(5 - n)}</span></span>`; };
+const tones = ['#A4B2E8','#DCCBF2','#F6B88F','#F9D98B','#C8CB72','#E9B7A6'];
+const tone = s => tones[[...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length];
+const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+const short = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
+const empty = (icon, line, sub) => `<div class="empty">${dd(icon)}<div class="hand">${esc(line)}</div><p style="margin:6px 0 0" class="muted">${esc(sub)}</p></div>`;
+const tags = list => (Array.isArray(list) ? list : []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+const back = (href, label) => `<a class="back" href="#${href}">← ${esc(label)}</a>`;
+const band = (cls, inner, extra = '') => `<section class="band ${cls}">${extra}<div class="in">${inner}</div></section>`;
+
+let all = [], about = {}, rollTag = '';
+const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.time || '').localeCompare(String(a.time || ''));
+const of = t => all.filter(e => e.type === t).sort(byDate);
+const link = e => `/p/${esc(e.id)}/`;
+
+/* ---------- cards ---------- */
+const coverEl = (e, extra = '') => `<div class="cover" style="--tone:${tone(e.title)};${extra}">${src(e.cover) ? pic(e.cover, 'Cover of ' + e.title, '(max-width: 600px) 62vw, 260px') : `<span>${esc(e.title)}</span>`}</div>`;
+const finishedCard = e => `<a class="bookcard sticker" href="${link(e)}">${coverEl(e)}<div><div class="label">Book · ${esc(day(e.finished || e.date))}</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div><div style="margin-top:6px">${stars(e.rating)}</div></div></a>`;
+const bstatus = e => (e.status === 'reading' || e.status === 'bought') ? e.status : 'finished';
+const progress = e => { const cur = Number(e.currentPage) || 0, tot = Number(e.pages) || 0; return {cur, tot, pct: tot ? Math.max(0, Math.min(100, Math.round(cur / tot * 100))) : 0}; };
+const pbar = (e, big) => { const g = progress(e); return `<div class="pbar${big ? ' big' : ''}" role="img" aria-label="${g.tot ? `${g.pct}% read` : `on page ${g.cur}`}"><i style="width:${g.tot ? g.pct : 8}%"></i></div><div class="pnum">${g.cur ? `page ${g.cur}${g.tot ? ` of ${g.tot}` : ''}` : 'just started'}${g.tot ? ` · <b>${g.pct}%</b>` : ''}</div>`; };
+const readingCard = e => `<a class="bookcard sticker reading" href="${link(e)}">${coverEl(e)}<div style="flex:1;padding-right:30px"><div class="label">Currently reading</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div>${pbar(e)}</div></a>`;
+const boughtCard = e => `<a class="bookcard sticker bought" href="${link(e)}">${coverEl(e)}<div><div class="label">New on the shelf · ${esc(day(e.date))}</div><div class="card-title">${esc(e.title)}</div><div class="muted" style="font-size:15px">${esc(e.author)}</div>${e.review ? `<p class="hand" style="font-size:20px;line-height:1.15;margin:8px 0 0">${esc(short(e.review, 80))}</p>` : ''}</div></a>`;
+const bookCard = e => ({reading: readingCard, bought: boughtCard}[bstatus(e)] || finishedCard)(e);
+const coffeeCard = (e, i = 0) => `<a class="postcard ${i % 2 ? 'tilt-r' : 'tilt-l'}" href="${link(e)}"><div class="front">${pic(e.photo, e.title)}<div class="stamp"><div>${esc(e.rating)}<small>/ 10</small></div></div><div class="greet">Greetings from ${esc(e.title)}</div></div><div style="padding:12px 4px 2px"><div class="label">Coffee · ${esc(day(e.date))}</div><p>${esc(short(e.note, 110))}</p></div></a>`;
+const ticketCard = (e, i = 0) => `<a class="ticket ${i % 2 ? 'tilt-l' : 'tilt-r'}" href="${link(e)}"><div class="main"><div class="label">Admit one · ${esc(e.kind === 'series' ? 'Series' : 'Film')}</div><div class="card-title">${esc(e.title)}</div><div style="font-size:15px">Watched ${esc(day(e.date))}${e.where ? ' · ' + esc(e.where) : ''}</div></div><div class="stub"><div class="score">${clamp(e.rating, 5)}</div><div class="label" style="font-size:10px">/ 5</div></div></a>`;
+const shotsOf = e => [e.photo, ...(Array.isArray(e.photos) ? e.photos : [])].filter(src);
+const frame = e => `<a class="frame" href="${link(e)}"><div class="pic">${pic(e.photo, e.caption || e.title || 'Photo', '(max-width: 600px) 48vw, 240px')}${shotsOf(e).length > 1 ? `<span class="more">+${shotsOf(e).length - 1}</span>` : ''}</div><div class="meta"><span>${esc(day(e.date))}</span><span>${esc(e.time)}</span></div><div class="hand">${esc(e.caption)}</div></a>`;
+const KIND = {song: 'Song', album: 'Album', playlist: 'Playlist'};
+const player = url => {
+  if (typeof url !== 'string') return null;
+  let m = url.match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]{10,40})/);
+  if (m) return {name: 'Spotify', src: `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator`, h: m[1] === 'track' || m[1] === 'episode' ? 152 : 352};
+  m = url.match(/^https:\/\/(?:www\.|music\.|m\.)?youtube\.com\/watch\?(?:.*&)?v=([A-Za-z0-9_-]{11})/) || url.match(/^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})/);
+  if (m) { const t = (url.match(/[?&]t=(\d+)/) || [])[1]; return {name: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0${t ? '&start=' + t : ''}`, h: 0}; }
+  return null;
+};
+const MTONES = ['#DCCBF2', '#A4B2E8', '#F6B88F', '#F9D98B', '#C8CB72', '#E9B7A6'];
+const mtone = s => MTONES[[...String(s)].reduce((a, c) => a + c.charCodeAt(0), 7) % MTONES.length];
+const wave = (seed, n = 26) => { let x = [...String(seed)].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0; return `<div class="wave" aria-hidden="true">${Array.from({length: n}, (_, i) => { x = (x * 1103515245 + 12345) >>> 0; const h = 18 + (x % 82) * (0.55 + 0.45 * Math.sin(i / n * Math.PI)); return `<i style="--h:${Math.round(h)}%;--d:-${(i % 7) * 0.15}s"></i>`; }).join('')}</div>`; };
+const record = e => `<div class="disc" style="--tone:${mtone(e.title)}"><div class="sleeve">${src(e.photo) ? pic(e.photo, e.title, '(max-width: 600px) 70vw, 340px') : `<div class="s-side"><span>Side A</span>${dd('d-sparkle', '', 'width:16px;height:16px')}</div><div><div class="s-title">${esc(e.title)}</div><div class="hand" style="font-size:18px">${esc(e.artist)}</div></div>`}</div><div class="vinyl" aria-hidden="true"></div></div>`;
+const musicCard = (e, i = 0) => `<a class="record ${i % 2 ? 'tilt-r' : 'tilt-l'}" href="${link(e)}">${record(e)}<div class="label">${esc(KIND[e.kind] || 'Music')} · ${esc(day(e.date))}${player(e.listen) ? ' · ▶ preview' : ''}</div><div class="card-title">${esc(e.title)}</div><div class="hand" style="font-size:22px;line-height:1.1">${esc(e.artist)}</div>${(e.bestFor || []).length ? `<div class="muted" style="font-size:14px;margin-top:4px">best for ${esc((e.bestFor || []).slice(0, 2).join(' & '))}</div>` : ''}${wave(e.title)}</a>`;
+const card = (e, i) => ({book: bookCard, coffee: coffeeCard, watched: ticketCard, music: musicCard, photo: frame}[e.type] || (() => ''))(e, i);
+
+const SECTIONS = [
+  ['books', 'Books', 'e-books', 'book', 'what I read, with stars', ['book', 'books']],
+  ['coffee', 'Coffee', 'e-coffee', 'coffee', 'cafés, sent as postcards', ['postcard', 'postcards']],
+  ['watched', 'Watched', 'e-watched', 'watched', 'films & series, kept as tickets', ['ticket', 'tickets']],
+  ['music', 'Music', 'e-music', 'music', 'songs on repeat & recs', ['record', 'records']],
+  ['photos', 'Photos', 'e-photos', 'photo', 'little things I stopped for', ['photo', 'photos']]
+];
+const nextCard = (n = 1) => `<div class="next" style="--span:${Math.max(1, 3 - n)}">${dd('d-polaroid')}<div class="hand" style="font-size:27px;line-height:1.1">the next postcard lands this weekend</div><p class="muted" style="margin:6px 0 0;font-size:15px">New posts every Friday &amp; Saturday</p></div>`;
+const ARCH = {books: 'var(--blush)', coffee: 'var(--a-coffee)', watched: 'var(--a-watched)', music: 'var(--mint)', photos: 'var(--lav)'};
+const ARCH_ICON = {'e-books': 'books', 'e-coffee': 'coffee', 'e-watched': 'watched', 'e-music': 'music', 'e-photos': 'photos'};
+const countLine = (type, words) => { const n = of(type).length; return n ? `${n} ${n === 1 ? words[0] : words[1]}` : 'coming soon'; };
+
+/* ---------- home ---------- */
+function home() {
+  const latest = all.filter(e => e.type !== 'photo').sort(byDate);
+  const potd = of('photo')[0];
+  const top = latest[0];
+  const feature = top && top.type === 'book' && bstatus(top) === 'finished'
+    ? `<a class="feature sticker" href="${link(top)}">${coverEl(top)}<div><div class="label">Book · Finished ${esc(day(top.finished || top.date))}</div><div class="display" style="font-size:clamp(34px,5vw,46px);line-height:1;margin:10px 0 12px">${esc(top.title)}</div><div style="font-size:22px">${stars(top.rating)}</div><p style="margin:14px 0 0">${esc(short(top.review, 220))}</p></div></a>`
+    : '';
+  const rest = feature ? latest.slice(1, 10) : latest.slice(0, 9);
+  const words = '<span>a postcard a day keeps the burnout away</span><span>' + dd('f-daisy') + '</span><span>books</span><span>' + dd('f-daisy') + '</span><span>coffee</span><span>' + dd('f-daisy') + '</span><span>films &amp; series</span><span>' + dd('f-daisy') + '</span><span>music</span><span>' + dd('f-daisy') + '</span><span>photos</span><span>' + dd('f-daisy') + '</span>';
+  const aboutLine = short(String(about.text || '').split(/\n\s*\n/)[0], 170);
+  return band('paper', `<div class="hero">
+      <div class="hero-text"><div class="hand">little postcards from ordinary days</div><h1>Books, coffee &amp; <span class="it">small days.</span></h1><p class="lead">What I’m reading, sipping, watching and listening to, and the small things in between.</p></div>
+      <div class="hero-btns"><div class="btns"><a class="btn" href="#latest">Read the latest →</a><a class="btn soft" href="#about">Hello, I’m Mai</a></div><p class="when">${dd('d-sparkle', '', 'width:16px;height:16px;flex:none')}<span style="flex:1 1 200px">New postcards every weekend: Friday &amp; Saturday</span><a class="when-ig" href="https://www.instagram.com/postcardfrommai/" target="_blank" rel="me noopener">follow along @postcardfrommai</a> <a class="when-ig" style="flex-basis:auto;padding-left:0" href="https://www.tiktok.com/@postcardfrommai" target="_blank" rel="me noopener">· tiktok</a></p></div>
+      <div class="scene-wrap"><svg class="scene doodle" viewBox="0 0 560 470" role="img" aria-label="A sketch of a café table with a book, a coffee, a croissant, a ticket and a polaroid"><use href="#d-scene"/></svg></div>
+    </div>`)
+  + `<div class="ribbon" aria-hidden="true"><div class="track">${words}${words}</div></div>`
+  + band('b-sage scallop', `<div class="head"><div><div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Five little corners of <span class="it">one cozy notebook.</span></h2></div></div>
+      <div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div><div class="arch" style="--a:${ARCH[s[0]]}">${dd(s[2])}</div><div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div><div class="count">${countLine(s[3], s[5])}</div></a>`).join('')}</div>`,
+      dd('d-sprig', 'side', 'left:calc(50% - 680px);top:60px;width:80px;height:160px') + dd('d-swirl', 'side', 'right:calc(50% - 660px);bottom:50px;width:64px;height:64px'))
+  + `<section class="band" id="latest">${dd('d-popcorn', 'side', 'right:calc(50% - 690px);top:80px;width:96px;height:96px')}<div class="in"><div class="head"><div><div class="label">Fresh from the notebook</div><h2 style="margin:8px 0 0">The latest <span class="it">postcards</span></h2></div><div class="head-fl" aria-hidden="true">${dd('f-leaf', '', 'width:30px;height:66px')}${dd('f-tulip', '', 'width:34px;height:74px')}${dd('f-daisy', '', 'width:34px;height:34px')}</div></div>
+      ${latest.length ? feature + `<div class="grid">${rest.map(card).join('')}${rest.length < 3 ? nextCard(rest.length) : ''}</div>` : empty('d-polaroid', 'The first postcard is on its way.', 'Books, cafés, films and small days will show up here.')}</div></section>`
+  + (potd ? band('b-wine scallop', `<a class="potd" href="${link(potd)}"><div class="polaroid${shotsOf(potd).length > 1 ? ' stack' : ''}"><div class="pic">${pic(potd.photo, potd.caption || 'Photo of the day')}</div><div class="hand">${esc(potd.caption)}</div></div><div><div class="label" style="color:#F9D98B">Photo of the day · ${esc(day(potd.date))}</div><div class="display" style="font-size:clamp(34px,5vw,48px);line-height:1;margin:10px 0 16px">${esc(potd.title || potd.caption)}</div><span class="btn mustard">See the camera roll →</span></div></a>`) : '')
+  + band('b-mint', `<div style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between">${dd('f-vase', 'hello-vase')}<div style="flex:1 1 360px"><div class="hand" style="font-size:28px">hello,</div><h2 style="margin:0 0 10px">${esc(about.heading || 'I’m Mai')}</h2><p style="margin:0;font-size:18px;max-width:52ch">${esc(aboutLine)}</p></div><a class="btn wine" href="#about">More about me →</a></div>`);
+}
+
+/* ---------- section pages ---------- */
+function booksPage(list, meta) {
+  const reading = list.filter(e => bstatus(e) === 'reading'), bought = list.filter(e => bstatus(e) === 'bought'), done = list.filter(e => bstatus(e) === 'finished');
+  const sub = [reading.length && `${reading.length} reading`, done.length && `${done.length} finished`, bought.length && `${bought.length} new on the shelf`].filter(Boolean).join(' · ');
+  return pageHead(meta[0], meta[1], meta[2], sub)
+    + (reading.length ? band('', `<div class="head"><div><div class="label">On my nightstand</div><h2 style="margin:8px 0 0">Currently <span class="it">reading</span></h2></div></div><div class="grid">${reading.map(readingCard).join('')}</div>`) : '')
+    + (bought.length ? band('b-lav', `<div class="head"><div><div class="label">Just bought</div><h2 style="margin:8px 0 0">New on <span class="it">the shelf</span></h2></div><p class="muted">Waiting patiently for their turn.</p></div>
+        <div class="shelf">${bought.map(e => `<a class="spine" href="${link(e)}"><div class="hand">${esc(e.title)}</div>${coverEl(e)}</a>`).join('')}</div>`) : '')
+    + band(reading.length || bought.length ? '' : '', done.length ? `<div class="head"><div><div class="label">Finished</div><h2 style="margin:8px 0 0">Read &amp; <span class="it">rated</span></h2></div></div><div class="grid">${done.map(finishedCard).join('')}</div>` : empty('e-books', 'No finished books yet.', 'The first review is coming soon.'));
+}
+function pageHead(icon, eyebrow, title, sub) {
+  return band('paper', `<div class="pagehead">${ARCH_ICON[icon] ? `<div class="arch" style="--a:${ARCH[ARCH_ICON[icon]]}">${dd(icon)}</div>` : dd(icon)}<div><div class="hand" style="font-size:28px">${eyebrow}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:10px 0 0">${esc(sub)}</p>` : ''}</div></div>`);
+}
+function section(t) {
+  const meta = {
+    books: ['e-books', 'what I’ve been reading', 'The <span class="it">bookshelf</span>', 'book', 'No books yet.', 'The first review is coming soon.', ['book', 'books']],
+    coffee: ['e-coffee', 'wish you were here', 'Coffee <span class="it">postcards</span>', 'coffee', 'No postcards yet.', 'The first café is coming soon.', ['postcard', 'postcards']],
+    watched: ['e-watched', 'kept the ticket', 'The <span class="it">ticket box</span>', 'watched', 'No tickets yet.', 'Films and series will show up here.', ['ticket', 'tickets']],
+    music: ['e-music', 'on repeat lately', 'The <span class="it">record shelf</span>', 'music', 'No records yet.', 'Songs and albums I love will show up here.', ['record', 'records']]
+  }[t];
+  const list = of(meta[3]);
+  if (t === 'books' && list.length) return booksPage(list, meta);
+  return pageHead(meta[0], meta[1], meta[2], list.length ? countLine(meta[3], meta[6]) : '')
+    + band('', list.length ? `<div class="grid">${list.map(card).join('')}</div>` : empty(meta[0], meta[4], meta[5]));
+}
+
+function photos() {
+  const list = of('photo');
+  const head = pageHead('e-photos', 'things I stopped to look at', 'The <span class="it">camera roll</span>', list.length ? countLine('photo', ['photo', 'photos']) : '');
+  if (!list.length) return head + band('', empty('e-photos', 'No photos yet.', 'Skies, coffee cups and little things will show up here.'));
+  const p = list[0];
+  const allTags = [...new Set(list.flatMap(e => Array.isArray(e.tags) ? e.tags : []))];
+  const shown = rollTag ? list.filter(e => (e.tags || []).includes(rollTag)) : list;
+  return head + band('', `<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-bottom:56px">
+    <a class="polaroid${shotsOf(p).length > 1 ? ' stack' : ''}" href="${link(p)}" style="flex:3 1 400px"><div class="pic">${pic(p.photo, p.caption || 'Photo of the day')}</div><div class="hand">${esc(p.caption)}</div></a>
+    <div style="flex:2 1 260px"><div class="label">Photo of the day · ${esc(day(p.date))}</div><div class="display" style="font-size:clamp(34px,5vw,48px);line-height:1;margin:10px 0 14px">${esc(p.title || p.caption)}</div>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}<div>${tags(p.tags)}</div></div></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:28px;border-top:1.5px solid var(--choc)"><h2 style="margin:0">The roll</h2>
+  <div class="btns">${['', ...allTags].map(t => `<button class="chip${rollTag === t ? ' on' : ''}" data-tag="${esc(t)}">${t ? esc(t) : 'All'}</button>`).join('')}</div></div>
+  <div class="film"><div class="holes" aria-hidden="true"></div><div class="frames">${shown.map(frame).join('')}</div><div class="holes b" aria-hidden="true"></div></div>`);
+}
+
+/* ---------- entry pages ---------- */
+function bookPage(e) {
+  const st = bstatus(e);
+  const facts = [['Genre', e.genre], ['Started', day(e.started)], ['Finished', st === 'finished' ? day(e.finished) : ''], ['Bought', st === 'bought' ? day(e.date) : ''], ['Pages', e.pages], ['Read as', e.format]].filter(f => f[1]);
+  const eyebrow = e.tagline || {reading: 'currently reading', bought: 'new on the shelf'}[st] || '';
+  const top = st === 'finished' ? `<div style="font-size:28px;margin-top:12px">${stars(e.rating)}</div>` : st === 'reading' ? `<div class="progress-box">${pbar(e, true)}</div>` : `<div class="tag" style="margin-top:14px;background:var(--orange)">just bought ✦ up next</div>`;
+  const heading = {finished: 'What I thought', reading: 'What I think so far', bought: 'Why I picked it up'}[st];
+  return band('paper', `${back('books', 'All books')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:flex-end">${coverEl(e, 'flex:0 0 min(240px,60vw);box-shadow:6px 6px 0 var(--shadow)')}
+    <div style="flex:1 1 380px">${eyebrow ? `<div class="hand" style="font-size:28px">${esc(eyebrow)}</div>` : ''}<h1>${esc(e.title)}</h1><div style="font-size:19px">${esc(e.author)}</div>${top}</div></div>`)
+  + band('', `${facts.length ? `<div class="strip" style="margin-top:0">${facts.map(f => `<div><small class="label">${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join('')}</div>` : ''}
+    <div class="cols" style="padding-top:12px">${e.summary ? `<div><h2>In short</h2><p class="muted" style="margin:0;line-height:1.7">${esc(e.summary)}</p></div>` : ''}${e.review ? `<div class="wide prose"><h2>${heading}</h2>${paras(e.review)}</div>` : ''}</div>
+    ${e.quote ? `<blockquote class="quote" style="margin-top:40px"><div class="label">${st === 'finished' ? 'Favourite line' : 'A line I loved so far'}</div><p class="display it" style="margin:14px auto 0;max-width:680px;font-size:clamp(24px,3.4vw,36px);line-height:1.25">“${esc(e.quote)}”</p></blockquote>` : ''}
+    ${(e.photos || []).length ? `<h2 style="margin-top:48px">The vibe</h2><div class="two">${e.photos.map(p => `<div class="pic">${pic(p, 'Reading ' + e.title)}</div>`).join('')}</div>` : ''}`);
+}
+
+function coffeePage(e) {
+  const s = e.scores || {};
+  const rows = [['Coffee', s.coffee], ['Vibe', s.vibe], ['Seating', s.seating], ['Good for reading', s.reading], ['Wi-Fi', s.wifi]].filter(r => r[1] != null);
+  const lines = [['Ordered', e.ordered], ['Spent', e.spent], ['With', e.with]].filter(l => l[1]);
+  return band('paper', `${back('coffee', 'All postcards')}<div style="text-align:center;padding:4px 0 30px"><div class="hand" style="font-size:28px">a postcard from</div><h1>${esc(e.title)}</h1></div>
+  <div class="bigcard"><div class="front">${pic(e.photo, e.title)}${e.area ? `<div class="greet" style="font-size:32px;right:16px">Greetings from ${esc(e.area)}</div>` : ''}</div>
+  <div class="backside"><div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div class="postmark"><b>Visited</b><span>${esc(day(e.date))}</span><b>${esc(e.city || '')}</b></div><div class="stamp"><div>${esc(e.rating)}<small>OUT OF 10</small></div></div></div>
+  <p class="note">${esc(e.note)}</p><div class="lines" style="margin-top:auto">${lines.map(l => `<div><b>${esc(l[0])}</b>${esc(l[1])}</div>`).join('')}</div><div class="hand" style="text-align:right;font-size:30px">— Mai</div></div></div>`)
+  + band('', `<div class="cols" style="padding-top:0">${rows.length ? `<div class="box"><div class="label" style="margin-bottom:8px">The little scores</div>${rows.map(r => `<div class="row"><span>${esc(r[0])}</span>${dots(r[1])}</div>`).join('')}</div>` : ''}
+  <div>${(e.tags || []).length ? `<div class="label" style="margin-bottom:12px">Good for</div>${tags(e.tags)}` : ''}${(e.photos || []).length ? `<div class="two">${e.photos.map(p => `<div class="pic">${pic(p, e.title)}</div>`).join('')}</div>` : ''}</div></div>`);
+}
+
+function watchedPage(e) {
+  const facts = [['Type', e.kind === 'series' ? 'Series' + (e.season ? ' · ' + e.season : '') : 'Film'], ['Watched', day(e.date)], ['Where', e.where], ['Progress', e.progress]].filter(f => f[1]);
+  return band('paper', `${back('watched', 'Everything I’ve watched')}<div style="text-align:center;padding:4px 0 30px"><div class="hand" style="font-size:28px">kept the ticket</div><h1>${esc(e.title)}</h1></div>
+  <div class="ticket bigticket"><div class="main"><div class="poster">${pic(e.poster, 'Poster for ' + e.title, '150px')}</div><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:14px"><div class="label">Admit one</div><div class="display" style="font-size:38px;line-height:1">${esc(e.title)}</div><div class="facts" style="margin-top:auto">${facts.map(f => `<div><small class="label" style="font-size:10px">${esc(f[0])}</small>${esc(f[1])}</div>`).join('')}</div></div></div>
+  <div class="stub"><div class="label" style="font-size:10px">My rating</div><div class="score">${clamp(e.rating, 5)}<span style="font-size:26px">/5</span></div>${e.verdict ? `<div class="hand" style="font-size:24px">${esc(e.verdict)}</div>` : ''}</div></div>`)
+  + band('', `<div class="cols" style="padding-top:0"><div class="wide prose"><h2>What I thought</h2>${paras(e.review)}</div>
+  <div style="display:flex;flex-direction:column;gap:16px">${e.likeIf ? `<div class="box"><div class="label">Watch it if you like</div><div style="margin-top:8px">${esc(e.likeIf)}</div></div>` : ''}${e.snack ? `<div class="box" style="display:flex;gap:14px;align-items:center">${dd('d-popcorn', '', 'width:60px;height:60px;flex:none')}<div><div class="label">Snack of choice</div><div class="hand" style="font-size:25px">${esc(e.snack)}</div></div></div>` : ''}</div></div>`);
+}
+
+function photoPage(e) {
+  const shots = shotsOf(e);
+  const alt = e.caption || e.title || 'Photo';
+  const info = `<div class="label">${esc(full(e.date))}${e.time ? ' · ' + esc(e.time) : ''}</div><div class="display" style="font-size:clamp(34px,5vw,48px);line-height:1;margin:10px 0 14px">${esc(e.title || e.caption)}</div>${e.note ? `<p class="muted">${esc(e.note)}</p>` : ''}<div>${tags(e.tags)}</div>`;
+  if (shots.length < 2) {
+    return band('paper', `${back('photos', 'The camera roll')}<div style="display:flex;flex-wrap:wrap;gap:44px;align-items:center;padding-top:10px"><div class="polaroid" style="flex:3 1 420px"><div class="pic" style="aspect-ratio:auto">${pic(e.photo, alt)}</div><div class="hand">${esc(e.caption)}</div></div><div style="flex:2 1 260px">${info}</div></div>`);
+  }
+  return band('paper', `${back('photos', 'The camera roll')}
+  <div class="gallery"><div class="gtrack" tabindex="0" aria-label="Photos, swipe or use the arrow keys">${shots.map((p, i) => `<figure class="slide${i % 2 ? ' r' : ''}">${pic(p, `${alt} (${i + 1} of ${shots.length})`, '(max-width: 600px) 94vw, 900px', i < 2)}${i === 0 && e.caption ? `<figcaption class="hand">${esc(e.caption)}</figcaption>` : `<figcaption class="hand" aria-hidden="true">&nbsp;</figcaption>`}</figure>`).join('')}</div>
+  <div class="gnav"><button class="gbtn" data-gal="-1" aria-label="Previous photo">←</button><span class="hand gcount" aria-live="polite">1 / ${shots.length}</span><button class="gbtn" data-gal="1" aria-label="Next photo">→</button></div></div>
+  <div style="max-width:680px;margin:28px auto 0;text-align:center">${info}</div>`);
+}
+
+function musicPage(e) {
+  const facts = [['Type', KIND[e.kind] || 'Music'], ['Posted', day(e.date)]].filter(f => f[1]);
+  const listen = typeof e.listen === 'string' && /^https:\/\/[^\s"<>]+$/.test(e.listen) ? e.listen : '';
+  const pl = player(listen);
+  const center = pl
+    ? `<button class="bigplay" data-play aria-label="Play a preview of ${esc(e.title)}"><span class="tri" aria-hidden="true"></span></button>`
+    : listen ? `<a class="bigplay" href="${esc(listen)}" target="_blank" rel="noopener noreferrer" aria-label="Listen to ${esc(e.title)}"><span class="tri" aria-hidden="true"></span></a>`
+    : `<span class="bigplay off" aria-hidden="true"><span class="tri" style="border-left-color:var(--butter);opacity:.5"></span></span>`;
+  return band('paper', `${back('music', 'The record shelf')}
+  <div class="np">
+    <div><div class="player" data-player data-src="${pl ? esc(pl.src) : ''}" data-h="${pl ? pl.h : 0}" data-name="${pl ? esc(pl.name) : ''}" data-title="${esc(e.title)}">
+      <div class="status"><span>♪ now playing</span><span class="batt">82% <b></b></span></div>
+      ${record(e)}
+      <p class="p-title">${esc(e.title)}</p><div class="p-artist">${esc(e.artist)}</div>${e.rating ? `<div style="margin-top:2px">${stars(e.rating)}</div>` : ''}
+      <div class="bar" aria-hidden="true"></div><div class="times" aria-hidden="true"><span>0:00</span><span>${pl && pl.name === 'Spotify' ? '0:30' : 'preview'}</span></div>
+      <div class="controls"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><svg aria-hidden="true"><use href="#i-prev"/></svg>${center}<svg aria-hidden="true"><use href="#i-next"/></svg><svg aria-hidden="true"><use href="#i-repeat"/></svg></div>
+      ${wave(e.title, 34)}
+    </div>
+    <div class="embed" aria-live="polite">${pl ? `<p class="hand muted" style="text-align:center;font-size:22px;margin:4px 0 0">tap ▶ to play a little preview through ${esc(pl.name)}</p>` : ''}</div></div>
+    <div>
+      <div class="hand" style="font-size:28px">on repeat lately</div><h1 style="margin-bottom:6px">${esc(e.title)}</h1>${e.artist ? `<div class="hand" style="font-size:28px">${esc(e.artist)}</div>` : ''}
+      <div class="prose" style="margin-top:20px"><h2 style="font-size:30px;margin-bottom:8px">Why I love it</h2>${paras(e.why)}</div>
+      ${(e.bestFor || []).length ? `<div class="label" style="margin:18px 0 10px">Best for</div>${tags(e.bestFor)}` : ''}
+      <div class="strip" style="margin:22px 0">${facts.map(f => `<div><small class="label">${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join('')}</div>
+      ${listen ? `<a class="btn" href="${esc(listen)}" target="_blank" rel="noopener noreferrer">Listen to the full ${esc((KIND[e.kind] || 'song').toLowerCase())} →</a>` : ''}
+    </div>
+  </div>`);
+}
+
+function aboutPage() {
+  const a = about || {};
+  const now = [['Reading', a.reading], ['Drinking', a.drinking], ['Watching', a.watching], ['Listening to', a.listening]].filter(f => f[1]);
+  return band('paper', `<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    ${src(a.photo) ? `<div class="polaroid" style="flex:0 1 320px"><div class="pic" style="aspect-ratio:4/5">${pic(a.photo, 'A photo from Mai')}</div><div class="hand">${esc(a.caption || 'hi, it’s me')}</div>${a.credit ? `<div style="position:absolute;left:18px;right:18px;bottom:-30px;font-size:13px" class="muted">${esc(a.credit)}</div>` : ''}</div>` : dd('d-sprig', '', 'width:110px;height:220px;flex:none')}
+    <div style="flex:1 1 360px"><div class="hand" style="font-size:30px">hello,</div><h1>${esc(a.heading || 'I’m Mai')}</h1><div class="prose">${paras(a.text)}</div></div></div>`)
+  + (now.length ? band('b-lav', `<h2>Currently</h2><div class="strip" style="margin:0">${now.map(f => `<div><small class="label">${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join('')}</div>`) : '')
+  + band('b-lav', `<div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between"><div><div class="label">Follow along</div><h2 style="margin:8px 0 0">New postcards every <span class="it">Friday &amp; Saturday.</span></h2></div><div class="btns"><a class="btn" href="https://www.instagram.com/postcardfrommai/" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Follow @postcardfrommai</a><a class="btn soft" href="https://www.tiktok.com/@postcardfrommai" target="_blank" rel="me noopener"><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;flex:none"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>TikTok</a></div></div>`)
+  + band('b-peri', `<div class="label">What you’ll find here</div><h2 style="margin:8px 0 0">Pull up a chair.</h2><div class="menu-cards">${SECTIONS.map(s => `<a class="mcard" href="#${s[0]}"><div class="label">${s[1]}</div><div class="arch" style="--a:${ARCH[s[0]]}">${dd(s[2])}</div><div class="hand" style="font-size:22px;line-height:1.1">${s[4]}</div></a>`).join('')}</div>`);
+}
+
+/* ---------- envelope opening on every post (add ?noenvelope to a link to skip it) ---------- */
+const envOn = () => !/[?&]noenvelope\b/.test(location.search);
+const envCard = e => {
+  if (e.type === 'photo') return `<div class="polaroid"><div class="pic">${pic(e.photo, e.caption || e.title || 'Photo')}</div><div class="hand">${esc(e.caption)}</div></div>`;
+  return card(e, 0).replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>').replace(/ href="[^"]*"/, '');
+};
+window.PFM_ENVCARD = envCard;
+let envShown = '';
+function maybeEnvelope(e) {
+  if (!e || envShown === e.id || !envOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  envShown = e.id;
+  let internal = false; try { internal = sessionStorage.getItem('pfm-env-int') === '1'; sessionStorage.removeItem('pfm-env-int'); } catch (err) {}
+  const go = () => window.PFM_ENVELOPE && window.PFM_ENVELOPE.open(e, envCard(e), {auto: internal});
+  if (window.PFM_ENVELOPE) go(); else window.addEventListener('load', go, {once: true});
+}
+document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="/p/"]'); if (a) { try { sessionStorage.setItem('pfm-env-int', '1'); } catch (err) {} } }, true);
+
+/* ---------- routing ---------- */
+const navKey = {book: 'books', coffee: 'coffee', watched: 'watched', music: 'music', photo: 'photos'};
+let envEntry = null;
+function route() {
+  envEntry = null;
+  const h = location.hash.slice(1) || (window.__ENTRY__ ? 'e-' + window.__ENTRY__ : '');
+  let html, active = '';
+  if (h.startsWith('e-')) {
+    const e = all.find(x => x.id === h.slice(2));
+    if (e) { active = navKey[e.type]; html = ({book: bookPage, coffee: coffeePage, watched: watchedPage, music: musicPage, photo: photoPage}[e.type] || home)(e); envEntry = e; }
+  } else if (['books', 'coffee', 'watched', 'music'].includes(h)) { active = h; html = section(h); }
+  else if (h === 'photos') { active = h; html = photos(); }
+  else if (h === 'about') { active = h; html = aboutPage(); }
+  view.innerHTML = html || home();
+  let firsts = 0;  // photos on the first screen load straight away and before anything else
+  view.querySelectorAll('img[loading="lazy"]').forEach(i => { if (firsts < 4 && i.getBoundingClientRect().top < innerHeight) { i.loading = 'eager'; i.fetchPriority = 'high'; firsts++; } else i.fetchPriority = 'low'; });
+  setupGallery();
+  if (envEntry) maybeEnvelope(envEntry);
+  if (h === 'latest') document.getElementById('latest')?.scrollIntoView();
+  document.querySelectorAll('nav.menu a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + active));
+}
+function track() {
+  const h = location.hash.slice(1) || (window.__ENTRY__ ? 'e-' + window.__ENTRY__ : 'home');
+  const e = h.startsWith('e-') ? all.find(x => x.id === h.slice(2)) : null;
+  const names = {home: 'Home', latest: 'Home', books: 'Books', coffee: 'Coffee', watched: 'Watched', photos: 'Photos', music: 'Music', about: 'About'};
+  const title = e ? (e.title || e.caption || 'Entry') : (names[h] || 'Home');
+  document.title = title === 'Home' ? 'Postcard from Mai' : title + ' · Postcard from Mai';
+  let tries = 0;
+  const send = () => {
+    const gc = window.goatcounter;
+    if (gc && typeof gc.count === 'function') { try { gc.count({path: '/' + (h === 'latest' ? 'home' : h), title}); } catch (err) {} }
+    else if (tries++ < 20) setTimeout(send, 500);
+  };
+  send();
+}
+function setupGallery() {
+  const t = view.querySelector('.gtrack'); if (!t) return;
+  const slides = [...t.children], count = view.querySelector('.gcount'), btns = view.querySelectorAll('.gbtn');
+  const current = () => { if (t.scrollLeft < 4) return 0; if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) return slides.length - 1; const r = t.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, d = Infinity; slides.forEach((s, i) => { const b = s.getBoundingClientRect(), x = Math.abs(b.left + b.width / 2 - mid); if (x < d) { d = x; best = i; } }); return best; };
+  const update = () => { const i = current(); count.textContent = `${i + 1} / ${slides.length}`; btns[0].disabled = i === 0; btns[1].disabled = i === slides.length - 1; };
+  let idx = 0, timer;
+  const go = dir => {
+    idx = Math.max(0, Math.min(slides.length - 1, current() + dir));
+    const sl = slides[idx], max = t.scrollWidth - t.clientWidth;
+    const left = Math.max(0, Math.min(max, sl.offsetLeft - (t.clientWidth - sl.offsetWidth) / 2));
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.style.scrollSnapType = 'none';
+    try { t.scrollTo({left, behavior: smooth ? 'smooth' : 'auto'}); } catch (err) { t.scrollLeft = left; }
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (Math.abs(t.scrollLeft - left) > 2) t.scrollLeft = left; t.style.scrollSnapType = ''; update(); }, smooth ? 650 : 50);
+    count.textContent = `${idx + 1} / ${slides.length}`; btns[0].disabled = idx === 0; btns[1].disabled = idx === slides.length - 1;
+  };
+  let raf; t.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); });
+  t.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); go(1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(-1); } });
+  btns.forEach(b => b.addEventListener('click', () => go(Number(b.dataset.gal))));
+  t.querySelectorAll('img').forEach(img => img.addEventListener('load', update));
+  update();
+}
+view.addEventListener('click', ev => {
+  const play = ev.target.closest('button[data-play]');
+  if (play) {
+    const box = play.closest('[data-player]'), slot = box.parentElement.querySelector('.embed'), f = document.createElement('iframe');
+    f.src = box.dataset.src; f.title = `${box.dataset.name} player: ${box.dataset.title}`;
+    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; f.loading = 'lazy';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (Number(box.dataset.h)) f.style.height = box.dataset.h + 'px'; else f.className = 'yt';
+    slot.replaceChildren(f); box.classList.add('on');
+    play.setAttribute('aria-label', 'Preview loaded below'); play.disabled = true;
+    if (window.innerWidth < 860) slot.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    return;
+  }
+  const b = ev.target.closest('button[data-tag]');
+  if (b) { rollTag = b.dataset.tag; route(); }
+});
+window.addEventListener('hashchange', () => { rollTag = ''; route(); if (location.hash !== '#latest') window.scrollTo(0, 0); track(); });
+
+const inlineData = (() => { try { const el = document.getElementById('pfm-data'); return el ? JSON.parse(el.textContent) : null; } catch (_) { return null; } })();
+(inlineData ? Promise.resolve(inlineData) : fetch('entries.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)))
+  .then(d => { WIDTHS = (d.widths && typeof d.widths === 'object') ? d.widths : {}; THUMBS = (d.thumbs && typeof d.thumbs === 'object') ? d.thumbs : {}; about = (d.about && typeof d.about === 'object') ? d.about : {}; all = (Array.isArray(d.entries) ? d.entries : []).filter(e => e && typeof e === 'object' && /^[a-z0-9-]+$/.test(e.id || '')); route(); track(); })
+  .catch(() => { view.innerHTML = band('paper', empty('d-cup', 'The notebook didn’t open.', 'Please refresh the page in a moment.')); });
+}
+</script>
+</body>
+</html>
