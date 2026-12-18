@@ -131,6 +131,33 @@ content:
       - { name: photo, label: Your own photo (optional), type: image, description: "e.g. your headphones or a record. Avoid album covers: they belong to the artist." }
       - { name: body, label: Why I love it, type: text }
 
+  - name: outfits
+    label: Outfits
+    type: collection
+    path: content/outfits
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, occasion]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Name this fit, type: string, required: true, description: "e.g. cosy café Sunday" }
+      - { name: date, label: Date worn, type: date, required: true }
+      - { name: photo, label: Main photo, type: image, required: true, description: "Before saving: check mirrors and backgrounds don't show your home, a window view, a name tag or anything with your address." }
+      - { name: photos, label: More angles, type: image, options: { multiple: { max: 6 } }, description: "Optional, up to 6." }
+      - { name: occasion, label: Wore it to, type: string, description: "Written on the little tag, e.g. brunch, a café day, a family dinner. Keep it general, not a place." }
+      - name: pieces
+        label: The pieces
+        type: object
+        list: true
+        description: "Optional. One row per piece."
+        fields:
+          - { name: item, label: Piece, type: string, description: "e.g. cream knit cardigan" }
+          - { name: from, label: From, type: string, description: "Optional brand, e.g. Zara or thrifted" }
+      - { name: tags, label: Vibe, type: string, list: true, description: "e.g. cosy, layered, modest, casual" }
+      - { name: body, label: A little note, type: text }
+
   - name: photos
     label: Photos
     type: collection

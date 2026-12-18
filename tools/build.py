@@ -36,8 +36,8 @@ WEBP_PX = (720, 1080, 1440, 2400)  # <name>-720.webp ... <name>-2400.webp, named
 DIMS = {}  # public photo path -> (width, height)
 THUMBS = {}  # public photo path -> tiny blurred preview shown while the real photo loads
 
-TYPES = {"books": "book", "coffee": "coffee", "watched": "watched", "music": "music", "photos": "photo"}
-BODY = {"book": "review", "coffee": "note", "watched": "review", "music": "why", "photo": "note"}
+TYPES = {"books": "book", "coffee": "coffee", "watched": "watched", "music": "music", "outfits": "outfit", "photos": "photo"}
+BODY = {"book": "review", "coffee": "note", "watched": "review", "music": "why", "outfit": "note", "photo": "note"}
 IMAGE_FIELDS = ("photo", "cover", "poster", "photos")
 SAFE = re.compile(r"^media/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$", re.I)
 
@@ -235,7 +235,7 @@ def main():
     print(f"Built {len(entries)} entries, {len(used)} photos and {pages} post pages.")
 
 
-KIND_WORD = {"book": "Book", "coffee": "Coffee postcard", "watched": "Watched", "music": "Music", "photo": "Photo"}
+KIND_WORD = {"book": "Book", "coffee": "Coffee postcard", "watched": "Watched", "music": "Music", "outfit": "Outfit", "photo": "Photo"}
 
 
 def describe(e):
@@ -262,7 +262,7 @@ def page_title(e):
     return f"{name} · Postcard from Mai"
 
 
-HERO_SIZES = {"book": "(max-width: 600px) 62vw, 260px", "watched": "150px", "music": "(max-width: 600px) 70vw, 340px"}
+HERO_SIZES = {"book": "(max-width: 600px) 62vw, 260px", "watched": "150px", "music": "(max-width: 600px) 70vw, 340px", "outfit": "(max-width: 600px) 86vw, 420px"}
 
 
 def hero_picture(e, img, widths, alt):

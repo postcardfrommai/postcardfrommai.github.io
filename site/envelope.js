@@ -47,6 +47,11 @@ const ART = {
     <circle cx="60" cy="88" r="13" fill="#B5452F"/><circle cx="60" cy="88" r="2.4" fill="#FBF5E6"/>
     <path d="M86 40v20a5 5 0 1 1-3-4.6V44l12-4v16a5 5 0 1 1-3-4.6V42" fill="#2E1A12"/>
     <path d="M26 52v12a4 4 0 1 1-2.4-3.7V52z" fill="#2E1A12"/>`, 'SIDE A'],
+  outfit: ['#F4D3CC', `
+    <path d="M60 28c-6 0-7.5 7-2.8 9.6L60 40" fill="none" ${ink}/><path d="M60 40L26 58h68z" fill="none" ${ink}/>
+    <path d="M48 53h24l-3 14 18 58H33l18-58z" fill="#A9BE9C" ${ink}/><path d="M50 67h20" stroke="#2E1A12" stroke-width="1.8" stroke-linecap="round"/>
+    ${[[55, 78], [66, 84], [49, 95], [60, 100], [71, 97], [45, 113], [57, 116], [70, 114]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#FBF5E6"/>`).join('')}
+    <circle cx="28" cy="44" r="1.6" fill="#E3B54A"/><circle cx="94" cy="40" r="1.3" fill="#E3B54A"/>`, 'STYLE'],
   photo: ['#9DC5D9', `
     <circle cx="80" cy="50" r="13" fill="#F7E3A3"/>
     <path d="M18 62c0-6 8-8 12-4 2-6 12-6 13 1 6-1 8 6 3 8H20c-2 0-2-3-2-5z" fill="#FBF5E6"/>
@@ -115,8 +120,8 @@ const css = `
 `;
 const sparkle = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1c1.6 11 6 16.4 18 19-12 2.6-16.4 8-18 19-1.6-11-6-16.4-18-19 12-2.6 16.4-8 18-19z" fill="currentColor"/></svg>`;
 const fmt = d => { const t = new Date(String(d) + 'T12:00:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}).toUpperCase(); };
-const VALUE = e => e.type === 'book' && e.status === 'reading' && Number(e.pages) ? Math.round(Math.min(100, Number(e.currentPage || 0) / Number(e.pages) * 100)) + '%' : e.type === 'book' && e.status === 'bought' ? 'new' : e.type === 'music' ? '45' : (e.rating != null && e.rating !== '' ? String(e.rating) : ({coffee: '25', book: '15', watched: '25', photo: '20'}[e.type] || '10'));
-const STAMP_TYPE = {coffee: 'coffee', book: 'book', watched: 'watched', music: 'music', photo: 'photo'};
+const VALUE = e => e.type === 'book' && e.status === 'reading' && Number(e.pages) ? Math.round(Math.min(100, Number(e.currentPage || 0) / Number(e.pages) * 100)) + '%' : e.type === 'book' && e.status === 'bought' ? 'new' : e.type === 'music' ? '45' : (e.rating != null && e.rating !== '' ? String(e.rating) : ({coffee: '25', book: '15', watched: '25', photo: '20', outfit: '30'}[e.type] || '10'));
+const STAMP_TYPE = {coffee: 'coffee', book: 'book', watched: 'watched', music: 'music', outfit: 'outfit', photo: 'photo'};
 
 function markup(e, cardHTML) {
   const pocket = `<svg class="env-pocket" viewBox="0 0 600 400"><defs>${paper('pp')}</defs>
