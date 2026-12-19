@@ -159,6 +159,8 @@ def main():
             if e.get("draft"):
                 continue
             e["type"] = kind
+            if kind == "music":
+                e.pop("photo", None)  # music posts never show a photo: album art belongs to the artist
             if "time" in meta:
                 e["time"] = clock(meta["time"])
                 if not e["time"]:
