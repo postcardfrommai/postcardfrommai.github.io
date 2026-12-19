@@ -128,6 +128,7 @@ content:
       - { name: rating, label: Stars (1–5), type: number, options: { min: 1, max: 5 } }
       - { name: bestFor, label: Best for, type: string, list: true, description: "e.g. rainy mornings, studying, long drives" }
       - { name: listen, label: Listen link, type: string, pattern: { regex: "^https://", message: "Paste a full link starting with https:// (Spotify, YouTube, Anghami…)" }, description: "Optional. Spotify and YouTube links also get a play button for a short preview." }
+      - { name: photo, label: Photo (optional), type: image, description: "e.g. the album cover or your own photo. Music photos are shown without your watermark, since covers belong to the artist." }
       - { name: body, label: Why I love it, type: text }
 
   - name: outfits

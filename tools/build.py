@@ -151,7 +151,7 @@ def main():
             shutil.copy(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("")
 
-    entries, used, ids = [], set(), set()
+    entries, used, ids, unmarked = [], set(), set(), set()
     for folder, kind in TYPES.items():
         for path in sorted((ROOT / "content" / folder).glob("*.md")):
             meta, body = read_entry(path)
@@ -159,8 +159,6 @@ def main():
             if e.get("draft"):
                 continue
             e["type"] = kind
-            if kind == "music":
-                e.pop("photo", None)  # music posts never show a photo: album art belongs to the artist
             if "time" in meta:
                 e["time"] = clock(meta["time"])
                 if not e["time"]:
@@ -188,11 +186,13 @@ def main():
                     if p:
                         e[f] = public_name(p)
                         used.add(p)
+                        if kind == "music":
+                            unmarked.add(p)  # music photos are usually album covers: not Mai's, so no watermark
                     else:
                         e.pop(f)
             entries.append(e)
 
-    about, unmarked = {}, set()
+    about = {}
     about_file = ROOT / "content" / "about.md"
     if about_file.exists():
         meta, body = read_entry(about_file)
