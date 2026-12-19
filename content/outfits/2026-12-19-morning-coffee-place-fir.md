@@ -1,5 +1,5 @@
 ---
-title: Morning Coffee place fir
+title: Morning Coffee place fit
 date: 2026-12-18
 photo: media/35559c2c1b0d072d9ba5f35d.jpeg
 photos:
