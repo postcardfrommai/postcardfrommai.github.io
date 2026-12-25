@@ -3,7 +3,7 @@ title: Seven Fortunes
 date: 2026-12-25
 area: Home
 rating: 10
-photo: media/222dd05fd264f532cbb093b9.jpeg
+photo: media/4694221fad34207734447393.jpeg
 ordered: Hot winter spice latte with suger free hazelnut syrup
 spent: "245"
 scores:
