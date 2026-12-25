@@ -7,7 +7,7 @@ photo: media/4694221fad34207734447393.jpeg
 ordered: Hot winter spice latte with suger free hazelnut syrup
 spent: "245"
 scores:
-  coffee: 4
+  coffee: 5
 photos:
   - media/82dbe5adac78213f66a902ad.jpeg
 ---
