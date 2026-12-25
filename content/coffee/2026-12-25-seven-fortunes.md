@@ -11,4 +11,4 @@ scores:
 photos:
   - media/82dbe5adac78213f66a902ad.jpeg
 ---
-Another order in drink perfect to watch the new Harry Potter series. It's full of flavour and will warm you up for a cozy day inside your home
+Another order in: a drink perfect for watching the new Harry Potter series. It's full of flavour and will warm you up for a cozy day inside your home
